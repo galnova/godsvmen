@@ -35,6 +35,15 @@
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
           <li class="nav-item"><a class="nav-link" href="https://greyvoth.com">Greyvoth</a></li>
           <li class="nav-item"><a class="nav-link" href="../index.html">GVM</a></li>
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle" type="button" id="storiesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              Stories
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="storiesDropdown">
+              <li><a class="dropdown-item" href="../asunder/">Asunder</a></li>
+              <li><a class="dropdown-item active" aria-current="page" href="../swordsayers/">Swordsayers</a></li>
+            </ul>
+          </li>
           <li class="nav-item dropdown" id="megamenuParent">
             <a class="nav-link dropdown-toggle active fw-semibold" href="#" id="tournDropdown" role="button"
                data-bs-toggle="dropdown"
@@ -96,7 +105,8 @@
                           <div class="col-megamenu">
                             <h3 class="title">SEVER FINALS</h3>
                             <ul class="list-unstyled">
-                              <li><a href="#">TBD</a></li>
+                              <li><a href="../swordsayers/rounds/sever4.html">Fourth Rounds</a></li>
+                              <li><a href="../swordsayers/rounds/sever4.html">Grandle V. Flower</a></li>
                             </ul>
                           </div>
                         </div>
@@ -147,7 +157,7 @@
                             <ul class="list-unstyled">
                               <li><a href="../swordsayers/rounds/rigor3.html">Third Rounds</a></li>
                               <li><a href="../swordsayers/rounds/2/1b.html">Ignis V. Bruno</a></li>
-                              <li><a href="../swordsayers/rounds/2/2b.html">Maxi V. Delila Gida</a></li>
+                              <li><a href="../swordsayers/rounds/2/2b.html">Maxi V. Eln Delila</a></li>
                             </ul>
                           </div>
                         </div>
@@ -155,7 +165,8 @@
                           <div class="col-megamenu">
                             <h3 class="title">RIGOR FINALS</h3>
                             <ul class="list-unstyled">
-                              <li><a href="#">TBD</a></li>
+                              <li><a href="../swordsayers/rounds/rigor4.html">Fourth Rounds</a></li>
+                              <li><a href="../swordsayers/rounds/rigor4.html">Ignis V. Maxither</a></li>
                             </ul>
                           </div>
                         </div>
@@ -170,7 +181,13 @@
                     </button>
                   </h2>
                   <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
-                    <div class="accordion-body">TBD</div>
+                    <div class="accordion-body">
+                      <div class="col-megamenu">
+                        <ul class="list-unstyled mb-0">
+                          <li><a href="../swordsayers/rounds/finals.html">Grandle V. Ignis</a></li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -268,7 +285,7 @@
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
               <h2>Bound Sixteen Bracket</h2>
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-L.png" data-title="Sever League — Bound 16 Bracket">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-L.png" data-title="Sever League - Bound 16 Bracket">
                 <img src="img/SwordSayers_brackets_full-ALL-L.png" class="img-fluid" alt="Left Bracket">
               </button>
               <h3 class="h4">Sever League</h3>
@@ -294,7 +311,7 @@
           <h2>Sever League - Bound Sixteen Results</h2>
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-16-results.png" data-title="Sever League — Bound 16 Results">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-16-results.png" data-title="Sever League - Bound 16 Results">
                 <img src="img/sever-bracket-16-results.png" class="img-fluid" alt="Sever Bound 16 Results">
               </button>
               <h3 class="h4">Sever League</h3>
@@ -312,7 +329,7 @@
           <h2>Sever League - Ardent Eight Results</h2>
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-8-results.png" data-title="Sever League — Ardent 8 Results">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-8-results.png" data-title="Sever League - Ardent 8 Results">
                 <img src="img/sever-bracket-8-results.png" class="img-fluid" alt="Sever Ardent 8 Results">
               </button>
               <h3 class="h4">Sever League</h3>
@@ -321,8 +338,23 @@
 
           <h2>Sever League - Brave Four Matchups</h2>
           <div class="row d-flex justify-content-around mb-4">
-            <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Grandle V. The Ripper</h3><img src="img/2/GVM-Round-2-v-Grandle-Pond.png" class="img-fluid" alt=""></a></div>
+            <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Grandle V. The Ripper</h3><img src="img/2/GVM-Round-3-v-Grandle-Ripper.png" class="img-fluid" alt=""></a></div>
             <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2.html"><h3>Yosh V. Flower</h3><img src="img/2/GVM-Round-2-v-Ripper-Shana.png" class="img-fluid" alt=""></a></div>
+          </div>
+
+          <h2>Sever League - Brave Four Results</h2>
+          <div class="row d-flex justify-content-around mb-5">
+            <div class="col-lg-6 col-md-12">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-4-results.png" data-title="Sever League - Brave 4 Results">
+                <img src="img/sever-bracket-4-results.png" class="img-fluid" alt="Sever Brave 4 Results">
+              </button>
+              <h3 class="h4">Sever League</h3>
+            </div>
+          </div>
+
+          <h2>Sever League - Sever Finals</h2>
+          <div class="row d-flex justify-content-around mb-4">
+            <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Grandle V. Flower</h3><img src="img/2/GVM-Round-2-v-Grandle-Pond.png" class="img-fluid" alt=""></a></div>
           </div>
         </div>
 
@@ -330,7 +362,7 @@
           <div class="row d-flex justify-content-around mb-4">
             <div class="col-lg-6 col-md-12">
               <h2>Bound Sixteen Bracket</h2>
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-R.png" data-title="Rigor League — Bound 16 Bracket">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-R.png" data-title="Rigor League - Bound 16 Bracket">
                 <img src="img/SwordSayers_brackets_full-ALL-R.png" class="img-fluid" alt="Right Bracket">
               </button>
               <h3 class="h4">Rigor League</h3>
@@ -356,7 +388,7 @@
           <h2>Rigor League - Bound Sixteen Results</h2>
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigor-bracket-16-results.png" data-title="Rigor League — Bound 16 Results">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigor-bracket-16-results.png" data-title="Rigor League - Bound 16 Results">
                 <img src="img/rigor-bracket-16-results.png" class="img-fluid" alt="Rigor Bound 16 Results">
               </button>
               <h3 class="h4">Rigor League</h3>
@@ -374,7 +406,7 @@
           <h2>Rigor League - Ardent Eight Results</h2>
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-8-results.png" data-title="Rigor League — Ardent 8 Results">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-8-results.png" data-title="Rigor League - Ardent 8 Results">
                 <img src="img/rigorr-bracket-8-results.png" class="img-fluid" alt="Rigor Ardent 8 Results">
               </button>
               <h3 class="h4">Rigor League</h3>
@@ -385,6 +417,21 @@
           <div class="row d-flex justify-content-around mb-4">
             <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Ignis V. Bruno</h3><img src="img/2/GVM-Round-2-v-Ignis-Demoni.png" class="img-fluid" alt=""></a></div>
             <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Maxither V. Delila</h3><img src="img/2/GVM-Round-2-v-Maxither-Chris.png" class="img-fluid" alt=""></a></div>
+          </div>
+
+          <h2>Rigor League - Brave Four Results</h2>
+          <div class="row d-flex justify-content-around mb-5">
+            <div class="col-lg-6 col-md-12">
+              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-4-results.png" data-title="Rigor League - Brave 4 Results">
+                <img src="img/rigorr-bracket-4-results.png" class="img-fluid" alt="Rigor Brave 4 Results">
+              </button>
+              <h3 class="h4">Rigor League</h3>
+            </div>
+          </div>
+
+          <h2>Rigor League - Sever Finals</h2>
+          <div class="row d-flex justify-content-around mb-4">
+            <div class="col-lg-3 col-12"><a class="league-a" href=""><h3>Ignis V. Maxither</h3><img src="img/2/GVM-Round-2-v-Ignis-Demoni.png" class="img-fluid" alt=""></a></div>
           </div>
         </div>
 

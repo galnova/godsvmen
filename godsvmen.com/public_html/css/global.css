@@ -557,165 +557,80 @@ svg {
   .beaut { border: solid 5px var(--gvm-primary); }
 }
 
+/* ── Round-page quote cards ─────────────────────────────────────────────
+   Portrait on one side, the quote beside it, the caret toggle under the
+   quote. Cards grow to fit their text. .rght cards mirror the layout. */
 .char_wrap {
   position: relative;
-  height: 300px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 1.5rem;
+  align-items: center;
   min-height: 300px;
-  max-height: 300px;
   margin: 0 0 50px 0;
-  color: #fff;
+  padding: 22px 12px;
+  color: #f3e6d8;
+  background: linear-gradient(135deg, #3a1512 0%, #1c0c0a 100%);
+  border: solid 3px var(--gvm-tertiary);
 }
 
-.grandle {
-  background: linear-gradient(to bottom, #000000 0%, #474340 100%);
-  border: solid 3px #f57e20;
+.char_wrap.rght {
+  grid-template-columns: minmax(0, 1fr) 250px;
+  background: linear-gradient(225deg, #3a1512 0%, #1c0c0a 100%);
 }
 
-.robe {
-  background: linear-gradient(to bottom, #000000 0%, #214b5a 100%);
-  border: solid 3px #0f252d;
-}
-
-.delila {
-  background: linear-gradient(90deg, rgba(33,56,43,1) 0%, rgba(100,126,22,1) 100%);
-  border: solid 3px #31a860;
-}
-
-.pond {
-  background: linear-gradient(90deg, rgba(159,31,31,1) 0%, rgba(71,16,63,1) 100%);
-  border: solid 3px #ad9898;
-}
-
-.shana {
-  background: linear-gradient(90deg, rgba(48,56,87,1) 0%, rgba(80,9,9,1) 100%);
-  border: solid 3px #c23c16;
-}
-
-.volc {
-  background: linear-gradient(90deg, rgba(87,73,48,1) 0%, rgba(42,61,101,1) 100%);
-  border: solid 3px #000;
-}
-
-.ripper {
-  background: linear-gradient(90deg, rgba(33,57,34,1) 0%, rgba(28,16,16,1) 100%);
-  border: solid 3px #000;
-}
-
-.sparrow {
-  background: linear-gradient(90deg, rgba(65,103,193,1) 0%, rgba(181,8,8,1) 100%);
-  border: solid 3px #670a0a;
-}
-
-.flower {
-  background: linear-gradient(90deg, rgba(33,57,34,1) 0%, rgb(74,90,157) 100%);
-  border: solid 3px #5b519b;
-}
-
-.mac_knight {
-  background: linear-gradient(90deg, rgb(66,79,109) 0%, rgb(51,36,36) 100%);
-  border: solid 3px blue;
-}
-
-.grandle svg.corn1,
-.pond svg.corn1 { fill: #f57e20; width: 50px; }
-
-.grandle svg.corn1:nth-child(1),
-.pond svg.corn1:nth-child(1) { left: -.5%; top: -1%; }
-
-.grandle svg.corn1:nth-child(2),
-.pond svg.corn1:nth-child(2) { right: -.5%; top: -1%; transform: rotate(90deg); }
-
-.grandle svg.corn1:nth-child(3),
-.pond svg.corn1:nth-child(3) { left: -.5%; bottom: -1%; transform: rotate(-90deg); }
-
-.grandle svg.corn1:nth-child(4),
-.pond svg.corn1:nth-child(4) { right: -.5%; bottom: -1%; transform: rotate(180deg); }
-
-.grandle svg.cent1,
-.pond svg.cent1 { left: 50%; width: 400px; transform: translate(-50%, -50%); }
-
-.grandle svg.cent1:nth-child(5),
-.pond svg.cent1:nth-child(5) { top: 8.5%; }
-
-.grandle svg.cent1:nth-child(6),
-.pond svg.cent1:nth-child(6) { bottom: -10.5%; transform: translate(-50%, -50%) rotate(180deg); }
-
-.grandle .cls-1 { fill: #421e27; }
-.grandle .cls-2 { fill: #f57e20; }
-
-.pond .cls-1 { fill: #dadada; }
-.pond .cls-2 { fill: #ad9898; }
-
-.shana svg.corn1 { width: 50px; }
-.shana svg.corn1:nth-child(1) { left: -.5%; top: -1%; }
-.shana svg.corn1:nth-child(2) { right: -.5%; top: -1%; transform: rotate(90deg); }
-.shana svg.corn1:nth-child(3) { left: -.5%; bottom: -1%; transform: rotate(-90deg); }
-.shana svg.corn1:nth-child(4) { right: -.5%; bottom: -1%; transform: rotate(180deg); }
-.shana svg.cent1 { left: 50%; width: 400px; transform: translate(-50%, -50%); }
-.shana svg.cent1:nth-child(5) { top: 8.5%; }
-.shana svg.cent1:nth-child(6) { bottom: -10.5%; transform: translate(-50%, -50%) rotate(180deg); }
-.shana .cls-1 { fill: red; }
-.shana .cls-2 { fill: #c23c16; }
-
-.volc svg.corn1 { fill: #0d2581; width: 50px; }
-.volc svg.corn1:nth-child(1) { left: -.5%; top: -1%; }
-.volc svg.corn1:nth-child(2) { right: -.5%; top: -1%; transform: rotate(90deg); }
-.volc svg.corn1:nth-child(3) { left: -.5%; bottom: -1%; transform: rotate(-90deg); }
-.volc svg.corn1:nth-child(4) { right: -.5%; bottom: -1%; transform: rotate(180deg); }
-.volc svg.cent1 { left: 50%; width: 400px; transform: translate(-50%, -50%); }
-.volc svg.cent1:nth-child(5) { top: 8.5%; }
-.volc svg.cent1:nth-child(6) { bottom: -10.5%; transform: translate(-50%, -50%) rotate(180deg); }
-.volc .cls-1 { fill: #0d2581; }
-.volc .cls-2 { fill: #000; }
-
-.rght { float: right; }
-.rght .prof     { float: right; width: auto; border: solid 3px #0f252d; }
-.rght .char_txt { margin-right: 100px; float: right; }
 .prof {
-  float: left;
+  grid-column: 1;
+  grid-row: 1 / span 2;
   position: relative;
   width: 250px;
   height: 250px;
-  margin: 22px 10px 22px 12px;
-  border: solid 3px #ad9898;
+  background: var(--gvm-primary);
+  border: solid 3px var(--gvm-tertiary);
   overflow: hidden;
 }
+
+.rght .prof { grid-column: 2; }
 
 .prof img { max-width: 100%; max-height: 100%; }
 
-.grandle .prof    { background: yellow; }
-.robe .prof       { background: teal; }
-.pond .prof       { background: #776B6B; }
-.delila .prof     { background: orange; }
-.shana .prof      { background: #89a43f; border: solid 3px #c23c16; }
-.volc .prof       { background: #3388ac; border: solid 3px #000; }
-.ripper .prof     { background: #ddd; border: solid 3px #000; }
-.flower .prof     { background: #ddd; border: solid 3px red; }
-.sparrow .prof    { background: #3ddeee; border: solid 3px brown; }
-.mac_knight .prof { background: #3ddeee; border: solid 3px blue; }
-
 .grandle .prof img.alt { margin-left: 15%; }
 
+/* Mirror a portrait so the speakers face each other (left card looks right, right card looks left) */
+.prof img.face-flip { transform: scaleX(-1); }
+
 .char_txt {
-  float: left;
-  width: calc(70% - 250px);
-  margin: 66px 0 0 45px;
-  overflow: hidden;
-  max-height: 200px;
+  grid-column: 2;
+  grid-row: 1;
+  padding: 2.5rem 1.5rem 0;
   text-align: center;
-  font-size: 2vw;
-  color: #fff;
+  font-size: clamp(1.1rem, 1rem + .6vw, 1.6rem);
+  line-height: 1.4;
+  min-width: 0;              /* let the grid column shrink below long unbroken text */
+  overflow-wrap: anywhere;   /* wrap long runs like "......" instead of spilling out */
 }
 
-.char_txt .name { color: #00aab5; }
-.char_txt .imp  { color: #e79b3f; }
-.char_txt i     { font-style: normal; }
+.rght .char_txt { grid-column: 1; }
 
-/* Quote toggle on round pages: a caret drawn in CSS (no icon font needed) */
+/* No caret button after the quote: let the text span both rows and sit vertically centered */
+.char_txt:last-child {
+  grid-row: 1 / span 2;
+  align-self: center;
+  padding-block: 0;
+}
+
+.char_txt p { margin: 0; }
+.char_txt i { font-style: normal; }
+.char_txt .name { color: var(--gvm-tertiary); font-weight: 700; }
+.char_txt .imp  { color: var(--gvm-gold); font-weight: 700; }
+
+/* Quote toggle: a caret drawn in CSS, in its own row under the quote */
 .nuest {
-  position: absolute;
-  bottom: 63px;
-  margin-left: .255em;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  margin: .5rem 0 1.5rem;
   padding: 0;
   border: 0;
   background: none;
@@ -725,6 +640,8 @@ svg {
   cursor: pointer;
 }
 
+.rght .nuest { grid-column: 1; }
+
 .nuest::before { content: "\25BC"; }
 .nuest[aria-expanded="true"]::before { content: "\25B2"; }
 
@@ -732,8 +649,6 @@ svg {
   outline: 2px solid var(--gvm-tertiary);
   outline-offset: 4px;
 }
-
-.rght .nuest { left: 120px; }
 
 .trules {
   list-style-type: none;
@@ -760,45 +675,23 @@ svg {
   .trules           { max-width: 100%; }
 }
 
-@media screen and (max-width: 550px) {
-  .s-card { zoom: 71%; width: 100%; }
-
-  .grandle svg.cent1:nth-child(5),
-  .grandle svg.cent1:nth-child(6),
-  .pond svg.cent1:nth-child(5),
-  .pond svg.cent1:nth-child(6) { display: none; }
-
-  .char_txt {
-    width: calc(70% - 142px);
-    margin-left: 0;
-    text-align: left;
-    padding-left: 10px;
+@media screen and (max-width: 575.98px) {
+  .char_wrap,
+  .char_wrap.rght {
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 1rem;
+    min-height: 0;
+    padding: 18px 12px;
   }
 
-  .rght .char_txt {
-    margin-right: 0;
-    text-align: right;
-    padding-left: 0;
-    padding-right: 15px;
-  }
-}
+  .char_wrap.rght { grid-template-columns: minmax(0, 1fr) 110px; }
 
-@media screen and (max-width: 480px) {
-  .nuest       { right: 60px; }
-  .rght .nuest { right: 300px; }
+  .prof { width: 110px; height: 110px; align-self: start; }
 
-  .grandle svg.corn1,
-  .pond svg.corn1 { width: 40px; }
+  .char_txt { padding: 1.25rem .25rem 0; font-size: 1rem; }
+  .char_txt:last-child { padding-block: 0; }
 
-  .prof       { margin: 28px 0 0 28px; }
-  .rght .prof { margin: 28px 28px 0 0; }
-
-  .char_txt {
-    width: 40%;
-    font-size: 1rem;
-    margin: 28px 0 0 0;
-    padding-left: 10px;
-  }
+  .nuest { font-size: 1.5rem; margin-bottom: .75rem; }
 }
 
 /* -- /Tournament -- */
