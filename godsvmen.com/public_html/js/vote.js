@@ -225,7 +225,7 @@
         lockToChar(char);
       }
     } catch (e) {
-      banner.textContent = 'Could not submit vote — try again.';
+      banner.textContent = 'Could not submit vote - try again.';
     }
   }
 
@@ -259,7 +259,7 @@
         loadResults();
       }
     } catch (e) {
-      banner.textContent = 'Could not undo vote — try again.';
+      banner.textContent = 'Could not undo vote - try again.';
     }
   }
 
@@ -271,7 +271,7 @@
       const data = await res.json();
 
       if (!data.length) {
-        voteResults.innerHTML = '<p class="cs-results_empty">No votes yet — be first!</p>';
+        voteResults.innerHTML = '<p class="cs-results_empty">No votes yet - be first!</p>';
         return;
       }
 
