@@ -557,6 +557,19 @@ svg {
   .beaut { border: solid 5px var(--gvm-primary); }
 }
 
+/* Promo videos beside a .beaut bracket: same height as the framed
+   1249x800 bracket image (image scales, border stays fixed). */
+.promo-col { container-type: inline-size; }
+.promo-video {
+  display: block;
+  width: 100%;
+  height: calc((100cqi - 24px) * 800 / 1249 + 24px);
+}
+
+@media (max-width: 600px) {
+  .promo-video { height: calc((100cqi - 10px) * 800 / 1249 + 10px); }
+}
+
 /* ── Round-page quote cards ─────────────────────────────────────────────
    Portrait on one side, the quote beside it, the caret toggle under the
    quote. Cards grow to fit their text. .rght cards mirror the layout. */

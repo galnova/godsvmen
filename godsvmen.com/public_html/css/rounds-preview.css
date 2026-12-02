@@ -1,0 +1,18 @@
+/* PREVIEW ONLY: round pills inside the Sever and Rigor tabs. Loaded by swordsayers/index-preview.html. */
+.round-pills .nav-link {
+  color: var(--gvm-primary);
+  background: var(--gvm-white);
+  border: 2px solid var(--gvm-primary);
+  border-radius: 999px;
+  font-weight: 600;
+  padding: .4rem 1.1rem;
+}
+.round-pills .nav-link:hover,
+.round-pills .nav-link:focus-visible {
+  background: var(--gvm-gold-soft);
+  color: var(--gvm-ink);
+}
+.round-pills .nav-link.active {
+  background: var(--gvm-primary);
+  color: var(--gvm-white);
+}
