@@ -1,12 +1,11 @@
 :root {
-  --gvm-active:            #712121;
+  --gvm-active:            var(--gvm-primary);
   --gvm-primary:           #712121;
   --gvm-secondary:         #1c6172;
   --gvm-secondary-hover:   #247a8f;  /* lighter on hover so buttons stand out on the dark page */
   --gvm-tertiary:          #d6a43a;
   --gvm-tertiary-hover:    #c4922c;
   --gvm-gold:              #ffcea3;
-  --gvm-gold-2:    #c4922c;
   --gvm-gold-soft:         #ffe3ab;
   --gvm-ink:               #2b120f;
   --gvm-white:             #ffffff;
@@ -116,12 +115,24 @@ h1 {
   --bs-btn-active-border-color: var(--cta-outline-border-hover);
 }
 
+/* Visible keyboard focus: gold on the dark page, maroon on light surfaces
+   (cards, tab panels, the peach header). Same 3px outline as the round tabs. */
 .btn-cta-secondary:focus-visible,
 .btn-cta-tertiary:focus-visible,
 .btn-cta-outline:focus-visible {
-  outline: 0;
-  box-shadow: 0 0 0 .25rem var(--cta-focus-ring);
+  outline: 3px solid var(--gvm-tertiary);
+  outline-offset: 3px;
+  box-shadow: none;
 }
+
+body.gvm .card .btn:focus-visible,
+body.gvm .tab-content .btn:focus-visible,
+.visually-hidden-focusable.btn:focus-visible {
+  outline-color: var(--gvm-primary);
+}
+
+/* Keep focused or linked-to content from sliding under the sticky header */
+html { scroll-padding-top: 6rem; }
 
 #backToTop {
     z-index: 10000;
@@ -202,8 +213,9 @@ body.gvm #contact .btn-cta-outline {
 .gvm .navbar .nav-link:hover { opacity: 1; }
 
 .gvm .navbar .nav-link:focus-visible {
-  outline: 0;
-  box-shadow: 0 0 0 .25rem var(--gvm-nav-focus);
+  outline: 3px solid var(--gvm-primary);
+  outline-offset: 2px;
+  box-shadow: none;
   border-radius: .5rem;
 }
 
@@ -227,6 +239,14 @@ body.gvm #contact .btn-cta-outline {
 
 .nav-tabs li { border-radius: 0 !important; }
 
+/* Tabs sit on the dark page: gold focus outline, raised above the neighbouring tabs */
+.nav-tabs .nav-link:focus-visible {
+  outline: 3px solid var(--gvm-tertiary);
+  outline-offset: 2px;
+  box-shadow: none;
+  z-index: 5;
+}
+
 .nav-tabs .nav-link {
   color: var(--gvm-ink);
   border-bottom: 0;
@@ -236,7 +256,7 @@ body.gvm #contact .btn-cta-outline {
   background: #eee;
   text-align: center;
   width: 100%;
-  border-top: solid 2px #fff;
+  border-top: solid 2px var(--gvm-white);
   border-radius: 0 !important;
 }
 
@@ -253,7 +273,6 @@ body.gvm #contact .btn-cta-outline {
 
 .nav-tabs .nav-item.show .nav-link {
   cursor: pointer;
-  animation: pulse2 2s infinite;
 }
 
 .gvm .nav-tabs li {
@@ -316,6 +335,12 @@ body.gvm #contact .btn-cta-outline {
 .gvm .dropdown-item:hover {
   color: var(--gvm-white);
   background-color: var(--gvm-primary);
+}
+
+/* Focus background matches the menu, so keyboard focus needs its own outline */
+.gvm .dropdown-item:focus-visible {
+  outline: 3px solid var(--gvm-gold);
+  outline-offset: -3px;
 }
 
 /* Current page and pressed state: brand yellow instead of Bootstrap blue */
@@ -404,6 +429,12 @@ body.gvm #contact .btn-cta-outline {
   box-shadow: none;
 }
 
+/* The rules above turn off Bootstrap's focus ring, so draw one inside the button */
+.gvm .dropdown-menu.megamenu .accordion-button:focus-visible {
+  outline: 3px solid var(--gvm-gold);
+  outline-offset: -3px;
+}
+
 .gvm .dropdown-menu.megamenu .accordion-button::after,
 .gvm .dropdown-menu.megamenu .accordion-button:not(.collapsed)::after {
   filter: invert(1);
@@ -412,7 +443,7 @@ body.gvm #contact .btn-cta-outline {
 .gvm .dropdown-menu.megamenu .accordion-body {
   background: rgba(0, 0, 0, .15);
   padding: 1.25rem 2rem;
-  color: #fff;
+  color: var(--gvm-white);
 }
 
 .gvm .dropdown-menu.megamenu .col-megamenu .title {
@@ -440,7 +471,7 @@ body.gvm #contact .btn-cta-outline {
 
 .gvm .swordsayer img {
   width: 230px;
-  background: #ffffff;
+  background: var(--gvm-white);
   padding: 20px;
   border-radius: 10px;
 }
@@ -504,15 +535,6 @@ body.gvm #contact .btn-cta-outline {
   animation: gradient 30s ease infinite;
 }
 
-#castGrid img::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(-45deg, #4498ed, #4167C1, #63abf5, #851414, #670A0A);
-  background-size: 400% 400%;
-  animation: gradient 30s ease infinite;
-}
 
 @keyframes gradient {
   0%   { background-position: 0%   50%; }
@@ -545,7 +567,7 @@ svg {
   padding: 15px;
   font-size: 1em;
   margin: 0;
-  color: #fff;
+  color: var(--gvm-white);
   text-align: center;
 }
 
@@ -555,6 +577,19 @@ svg {
 
 @media (max-width: 600px) {
   .beaut { border: solid 5px var(--gvm-primary); }
+}
+
+/* Promo videos beside a .beaut bracket: same height as the framed
+   1249x800 bracket image (image scales, border stays fixed). */
+.promo-col { container-type: inline-size; }
+.promo-video {
+  display: block;
+  width: 100%;
+  height: calc((100cqi - 24px) * 800 / 1249 + 24px);
+}
+
+@media (max-width: 600px) {
+  .promo-video { height: calc((100cqi - 10px) * 800 / 1249 + 10px); }
 }
 
 /* ── Round-page quote cards ─────────────────────────────────────────────
@@ -662,7 +697,7 @@ svg {
 
 .trules li span,
 .rls {
-  color: #9C1C1E;
+  color: var(--gvm-primary);
   font-weight: bold;
 }
 
@@ -696,44 +731,34 @@ svg {
 
 /* -- /Tournament -- */
 
-/* -- Character Bio Pages -- */
-
-/* -- /Character Bio Pages -- */
-
 /* -- Character Hero / Bio Template -- */
 
 .char-hero {
   background: transparent;
-  /* background: linear-gradient(155deg, var(--gvm-ink) 55%, #3d1a12 100%); */
-  color: #fff;
+  color: var(--gvm-white);
 }
 .char-hero h1 {
   padding: 0;
   text-align: center;
-  color: #ffcea3;
+  color: var(--gvm-gold);
   font-size: 2rem;
   letter-spacing: .03em;
-  /* border-bottom: 2px solid var(--gvm-primary); */
   padding-bottom: .55rem;
   margin-bottom: 0;
 }
 
 .char-hero .portfolio-info {
     padding: 20px;
-    border: solid 5px var(--gvm-gold);
-    border-bottom: solid 17px var(--gvm-gold);
-    border-top: none;
-    border-left: 0;
-    border-right: 0;
+    border: 0;
+    border-bottom: 17px solid var(--gvm-gold);
     background: #000;
-    /* border-radius: .375rem; */
 }
 
 .char-hero .portfolio-info h2 {
   text-transform: uppercase;
   font-size: 1.25rem;
   letter-spacing: .14em;
-  color: #fff;
+  color: var(--gvm-white);
   margin-bottom: .75rem;
 }
 
@@ -761,7 +786,7 @@ svg {
   color: var(--gvm-gold);
   margin-bottom: .15rem;
 }
-.char-hero .portfolio-info ul li a { color: #fff; text-decoration: underline; }
+.char-hero .portfolio-info ul li a { color: var(--gvm-white); text-decoration: underline; }
 .char-hero .portfolio-info ul li a:hover { color: var(--gvm-gold); }
 
 .char-hero .bio-heading {
@@ -771,7 +796,7 @@ svg {
   letter-spacing: .12em;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #ffcea3;
+  color: var(--gvm-gold);
   border-bottom: 2px solid var(--gvm-gold);
   padding-bottom: .35rem;
 }
@@ -791,7 +816,7 @@ svg {
 }
 .power-header {
     background: var(--gvm-primary);
-    color: #fff;
+    color: var(--gvm-white);
     padding: 8px;
     font-size: 1rem;
     font-weight: 700;

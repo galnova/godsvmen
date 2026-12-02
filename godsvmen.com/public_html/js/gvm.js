@@ -1351,9 +1351,6 @@ window.GVM.contact = `
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
           <a href="https://www.tiktok.com/@greyvoth" class="btn btn-cta-outline w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">TikTok</a>
         </div>
-        <!--<div class="col-12 col-sm-6 col-lg-auto d-flex">
-          <a href="https://www.instagram.com/greyvoth" class="btn btn-cta-outline w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>*-->
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
           <a href="https://www.youtube.com/user/riotgear2007" class="btn btn-cta-outline w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">YouTube</a>
         </div>

@@ -95,7 +95,7 @@ body.gvm.cs-body {
 
 .cs-banner[data-state="voted"] {
   background: rgb(213 122 69);
-  color: #fff;
+  color: var(--gvm-white);
   box-shadow: none;
   font-weight: 600;
 }
@@ -200,7 +200,7 @@ body.gvm.cs-body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
-  color: #fff;
+  color: var(--gvm-white);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -229,7 +229,7 @@ body.gvm.cs-body {
   top: 2px;
   right: 2px;
   background: var(--gvm-secondary);
-  color: #fff;
+  color: var(--gvm-white);
   font-size: 0.5rem;
   font-weight: 900;
   padding: 1px 3px;
@@ -373,10 +373,6 @@ body.gvm.cs-body {
   width: 100%;
   margin-top: 0.5rem;
   padding: 0.55rem 0.5rem;
-  background: var(--gvm-tertiary);
-  color: var(--gvm-ink);
-  border: none;
-  border-radius: 3px;
   font-weight: 900;
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -422,7 +418,7 @@ body.gvm.cs-body {
 
 
 .cs-preview_portrait--locked {
-  border-color: #00bbe9;
+  border-color: var(--gvm-secondary);
   box-shadow: 0 0 30px rgba(28, 97, 114, 0.35);
 }
 
@@ -609,8 +605,6 @@ body.gvm.cs-body {
   cursor: pointer;
   padding: 0.25rem;
 }
-
-.cs-modal_cancel:hover { color: rgba(255, 206, 163, 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
   .cs-cell { transition: none; animation: none; }

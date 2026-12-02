@@ -236,8 +236,9 @@
 }
 
 .book-buy-alt:focus-visible {
-  outline: 0;
-  box-shadow: 0 0 0 .25rem var(--cta-focus-ring);
+  outline: 3px solid var(--gvm-tertiary);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 
 @media (max-width: 575.98px) {

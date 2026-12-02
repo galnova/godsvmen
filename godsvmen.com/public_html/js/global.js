@@ -12,8 +12,8 @@
 
   const norm = (s) => String(s ?? "").trim().toLowerCase();
 
-  const FILTER_BTN_CLASS = "btn btn-outline-secondary";
-  const BIO_BTN_CLASS = "btn btn-sm btn-outline-secondary w-100";
+  const FILTER_BTN_CLASS = "btn btn-cta-outline";
+  const BIO_BTN_CLASS = "btn btn-sm btn-cta-outline w-100";
 
   const isSwordsayersPage = () => window.location.pathname.includes("/swordsayers");
 
@@ -45,12 +45,19 @@
   };
 
   // Opens an image in one of the page's lightbox modals.
-  const showImage = (modalEl, title, src) => {
+  // The modal is opened from script, so Bootstrap doesn't know the trigger:
+  // send keyboard focus back to it ourselves when the modal closes.
+  const showImage = (modalEl, title, src, opener) => {
     if (!modalEl || typeof bootstrap === "undefined") return false;
     const img = modalEl.querySelector(".modal-body img");
     modalEl.querySelector(".modal-title").textContent = title;
     img.alt = title;
     img.src = src;
+    if (opener) {
+      modalEl.addEventListener("hidden.bs.modal", () => {
+        if (opener.isConnected) opener.focus();
+      }, { once: true });
+    }
     bootstrap.Modal.getOrCreateInstance(modalEl).show();
     return true;
   };
@@ -61,16 +68,16 @@
       const card = e.target.closest("#galleryGrid [data-open], #castGrid [data-open]");
       if (card) {
         const modalEl = card.closest("#galleryGrid") ? $("#galleryModal") : ($("#castModal") || $("#bracketModal"));
-        showImage(modalEl, card.dataset.title || "", card.dataset.img || "");
+        showImage(modalEl, card.dataset.title || "", card.dataset.img || "", card);
         return;
       }
       const bracket = e.target.closest(".bracket-open");
       if (bracket) {
-        showImage($("#bracketModal"), bracket.dataset.title || "", bracket.dataset.img || "");
+        showImage($("#bracketModal"), bracket.dataset.title || "", bracket.dataset.img || "", bracket);
         return;
       }
       const world = e.target.closest(".world-open");
-      if (world && showImage($("#worldModal"), world.querySelector("img")?.alt || "World Image", world.getAttribute("href") || "")) {
+      if (world && showImage($("#worldModal"), world.querySelector("img")?.alt || "World Image", world.getAttribute("href") || "", world)) {
         e.preventDefault();
       }
     });
@@ -93,7 +100,10 @@
     onScroll();
     backTop.addEventListener("click", (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      // Move keyboard focus to the top too, so the next Tab starts at the header.
+      $(".navbar-brand")?.focus({ preventScroll: true });
     });
   };
 
@@ -181,7 +191,9 @@
       col.className = "col-12 col-sm-6 col-lg-3";
       col.dataset.group = norm(it.filter);
       const title = it.fullname || it.name || "Fighter";
-      const subtitle = [it.house, it.cityname].filter(Boolean).join(" • ");
+      // Swordsayers cards shorten "Heaven's Edge" to "HE" so the city fits on one line.
+      const city = roster && it.cityname ? it.cityname.replace("Heaven's Edge", "HE") : it.cityname;
+      const subtitle = [it.house, city].filter(Boolean).join(" • ");
       const stats = [["Job", it.job], ["Style", it.style], ["Weapon", it.weapon], ["Special", it.special], ["Personality", it.personality]]
         .filter(([, v]) => v)
         .map(([k, v]) => `<li><strong>${k}:</strong> ${escHtml(v)}</li>`)
