@@ -17,6 +17,7 @@
 <link href="../css/global.css" rel="stylesheet">
 <link href="../css/fancytabs.css" rel="stylesheet">
 <link href="../css/book.css" rel="stylesheet">
+<link href="../css/rounds-preview.css" rel="stylesheet">
 </head>
 <body class="gvm">
 
@@ -45,13 +46,13 @@
             </ul>
           </li>
           <li class="nav-item dropdown" id="megamenuParent">
-            <a class="nav-link dropdown-toggle active fw-semibold" href="#" id="tournDropdown" role="button"
+            <button class="nav-link dropdown-toggle active" type="button" id="tournDropdown"
                data-bs-toggle="dropdown"
                data-bs-auto-close="outside"
                aria-expanded="false"
                aria-current="page">
               SWORDSAYERS
-            </a>
+            </button>
             <div class="dropdown-menu megamenu" id="swordsMegamenu" aria-labelledby="tournDropdown">
               <div class="accordion accordion-flush" id="accordionFlushExample">
                 <div class="accordion-item">
@@ -135,7 +136,7 @@
                               <li><a href="../swordsayers/rounds/2/5.html">Samson V. Voorhies</a></li>
                               <li><a href="../swordsayers/rounds/2/6.html">Eln-Delila V. Tesha</a></li>
                               <li><a href="../swordsayers/rounds/2/7.html">Sordin V. Christopher</a></li>
-                              <li><a href="../swordsayers/rounds/2/8.html">Lunar V. Maxither</a></li>
+                              <li><a href="../swordsayers/rounds/2/8.html">Lars V. Maxither</a></li>
                             </ul>
                           </div>
                         </div>
@@ -209,71 +210,37 @@
   <h1 class="mb-4">
     <span class="swordsayer"><img src="../img/SwordS-logo.png" alt="The SwordSayers Tournament Logo"></span>
   </h1>
-  <p class="text-center">A World Wide Battle to Crown the Final King or Queen of our Lifetime.</p>
+  <p class="text-center px-4">A World Wide Battle to Crown the Final King or Queen of our Lifetime.</p>
+
+  <section class="final-spotlight container mb-5" aria-labelledby="finalSpotlightTitle">
+    <div class="row align-items-center justify-content-center g-4">
+      <div class="col-12 col-lg-7">
+        <a href="rounds/finals.html"><img src="img/grandle-ignis-faceoff.jpg" class="img-fluid beaut final-spotlight-art" alt="Ignis Weber faces Grandle Robinson"></a>
+      </div>
+      <div class="col-12 col-lg-4 text-center text-lg-start">
+        <p class="final-spotlight-kicker">The Final Match</p>
+        <h2 id="finalSpotlightTitle" class="final-spotlight-title">Grandle V. Ignis</h2>
+        <p class="final-spotlight-sub">Sever League champion meets Rigor League champion. One fighter leaves as the Final King of our lifetime.</p>
+        <a class="btn btn-cta-tertiary btn-lg" href="rounds/finals.html">See the Final Match</a>
+      </div>
+    </div>
+  </section>
 
   <ul class="nav nav-tabs justify-content-center" id="myTab" role="tablist">
     <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="match-tab" data-bs-toggle="tab" data-bs-target="#match" type="button" role="tab" aria-controls="match" aria-selected="true">Matchups</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="chars-tab" data-bs-toggle="tab" data-bs-target="#chars" type="button" role="tab" aria-controls="chars" aria-selected="false">Characters</button>
+    </li>
+    <li class="nav-item" role="presentation">
       <button class="nav-link" id="rules-tab" data-bs-toggle="tab" data-bs-target="#rules" type="button" role="tab" aria-controls="rules" aria-selected="false">Rules</button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="match-tab" data-bs-toggle="tab" data-bs-target="#match" type="button" role="tab" aria-controls="match" aria-selected="false">Matchups</button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="chars-tab" data-bs-toggle="tab" data-bs-target="#chars" type="button" role="tab" aria-controls="chars" aria-selected="true">Characters</button>
     </li>
   </ul>
 
   <div id="portfolio" class="tab-content mb-4">
 
-    <div id="rules" class="container tab-pane">
-      <div class="col-lg-8 col-12 mx-auto py-3">
-        <p class="text-center mb-4"><span class="rls">The SwordSayers:</span> Anyone who picks up a weapon or balls their fists to fight for the Gold and Glory. The Prizes if you are lucky enough to make it to the end are both promising and life altering. Enter all who are skilled enough to claim victory. Many deadly duels await.</p>
-
-        <div class="mb-4">
-          <div class="deep text-white p-3">
-            <h2 class="h4 mb-0">SwordSayers Rules</h2>
-          </div>
-          <ul class="trules mt-3 mb-0">
-            <li><span>1. Entrance Requirement:</span> Fighters must have achieved a significant level of prowess by either defeating a Final Boss or 100 Lord level opponents.</li>
-            <li><span>2. Tier Equality:</span> Fighters cannot exceed the tier of their opponent, unless the opponent has the capability to exceed it themselves. This ensures a fair and balanced match.</li>
-            <li><span>3. Limited Lethality:</span> Each fighter is permitted one kill per tournament. Any subsequent kills will result in immediate stoppage and inspection and may lead to disqualification. Kills do not include total eradication, extermination, or obliteration.</li>
-            <li><span>4. No Holding Back:</span> If a fighter purposefully holds back in their confrontation, neither participant will advance. This rule encourages full commitment and intensity in each bout.</li>
-            <li><span>5. No Interference:</span> Any interference during a bout will lead to an immediate stoppage and inspection and may lead to disqualification(s). The fight will restart once the commotion has been cleared.</li>
-          </ul>
-        </div>
-
-        <div class="mb-4">
-          <div class="deep text-white p-3">
-            <h2 class="h4 mb-0">SwordSayers Prizes</h2>
-          </div>
-          <p class="text-center mt-3 mb-2"><span class="rls">The Spoils:</span> Everyone who has made it to the SwordSayers Ardent Eight are guaranteed a prize even if they don't make it to the Finals, win and become a Final Boss.</p>
-          <ul class="trules mb-0">
-            <li><span>1. Grand Prize:</span> Final Boss coronation for whoever wins everything. This person will get the land, money and responsibilities that any Final Boss would. Their rule of the free world would begin after the AllKing's reign ends.</li>
-            <li><span>2. Runner Up:</span> A Lordship promotion. This comes with some influence, land and money as well. Once the Newest Final Boss becomes King, this person would then become the current Final Boss.</li>
-            <li><span>3. Lesser Prize One:</span> Mentorship at the Mastery Swordfighting Academy. Build the best weapons and armor. Train with some of the best fighters in the world.</li>
-            <li><span>4. Lesser Prize Two:</span> Weaponry Package of some of the items showcased during the Tournament.</li>
-            <li><span>5. Lesser Prize Three:</span> A moderate cash prize.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="row g-3 justify-content-center mb-3">
-        <div class="col-lg-3 col-12 text-center">
-          <h3 class="h5 mb-2">GVM Poster 1</h3>
-          <img src="img/SwordSayers_Poster_sm_3.png" class="img-fluid" alt="GVM Poster">
-        </div>
-        <div class="col-lg-3 col-12 text-center">
-          <h3 class="h5 mb-2">GVM Poster 2</h3>
-          <img src="img/SwordSayers_Poster_sm_1.png" class="img-fluid" alt="GVM Poster">
-        </div>
-        <div class="col-lg-3 col-12 text-center">
-          <h3 class="h5 mb-2">GVM Poster 3</h3>
-          <img src="img/SwordSayers_Poster_sm_2.png" class="img-fluid" alt="GVM Poster">
-        </div>
-      </div>
-    </div>
-
-    <div id="match" class="container-fluid tab-pane show">
+    <div id="match" class="container-fluid tab-pane active show" role="tabpanel" aria-labelledby="match-tab">
       <h2>Full Brackets</h2>
       <ul class="nav nav-tabs" id="myTab2" role="tablist">
         <li class="nav-item" role="presentation"><button class="nav-link active" id="sever-tab" data-bs-toggle="tab" data-bs-target="#sever" type="button" role="tab" aria-controls="sever" aria-selected="true">Sever League</button></li>
@@ -281,209 +248,338 @@
       </ul>
       <div class="tab-content">
 
-        <div id="sever" class="container-fluid tab-pane active show pt-4">
+        <div id="sever" class="container-fluid tab-pane active show pt-4" role="tabpanel" aria-labelledby="sever-tab">
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
               <h2>Bound Sixteen Bracket</h2>
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-L.png" data-title="Sever League - Bound 16 Bracket">
-                <img src="img/SwordSayers_brackets_full-ALL-L.png" class="img-fluid" alt="Left Bracket">
+              <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/SwordSayers_brackets_full-ALL-L.png" data-title="Sever League - Bound 16 Bracket">
+                <img src="img/SwordSayers_brackets_full-ALL-L.png" class="img-fluid d-block" alt="Left Bracket">
               </button>
               <h3 class="h4">Sever League</h3>
             </div>
             <div class="col-lg-6 col-md-12 promo-col">
               <h2>SwordS Sever Promo</h2>
-              <iframe class="promo-video" width="100%" height="305" src="https://www.youtube.com/embed/BKUgKqsSK6w?si=01TIzilAJxwrfOnn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe class="promo-video" src="https://www.youtube.com/embed/BKUgKqsSK6w?si=01TIzilAJxwrfOnn" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           </div>
 
-          <h2>Sever League - Bound Sixteen Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1.html"><h3>Grandle V. Robe Knight</h3><img src="img/GrandleVRobe.png" class="img-fluid" alt="Grandle V. Robe Knight"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2.html"><h3>Pond V. Delila Gida</h3><img src="img/PondVDelila.png" class="img-fluid" alt="Pond V. Delila Gida"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/3.html"><h3>Volcanis V. Shana</h3><img src="img/VolcanisVShana.png" class="img-fluid" alt="Volcanis V. Shana"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/4.html"><h3>Sparrow V. Kendo</h3><img src="img/SparrowVKendo.png" class="img-fluid" alt="Sparrow V. Kendo"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/5.html"><h3>Mac Knight V. Flower</h3><img src="img/Macabre_KnightVFlower.png" class="img-fluid" alt="Mac Knight V. Flower"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/6.html"><h3>Lit Knight V. Lunar Knight</h3><img src="img/LitVLunar.png" class="img-fluid" alt="Lit Knight V. Lunar Knight"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/7.html"><h3>Yosh V. Mouse</h3><img src="img/YoshVMouse.png" class="img-fluid" alt="Yosh V. Mouse"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/8.html"><h3>Seth V. Franker</h3><img src="img/FrankerVSeth.png" class="img-fluid" alt="Seth V. Franker"></a></div>
-          </div>
-
-          <h2>Sever League - Bound Sixteen Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-16-results.png" data-title="Sever League - Bound 16 Results">
-                <img src="img/sever-bracket-16-results.png" class="img-fluid" alt="Sever Bound 16 Results">
-              </button>
-              <h3 class="h4">Sever League</h3>
+          <ul class="nav nav-pills round-pills justify-content-center gap-2 mb-4" role="tablist" aria-label="Sever League rounds">
+            <li class="nav-item" role="presentation"><button class="nav-link" id="sever-r16-tab" data-bs-toggle="pill" data-bs-target="#sever-r16" type="button" role="tab" aria-controls="sever-r16" aria-selected="false">Bound 16</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="sever-r8-tab" data-bs-toggle="pill" data-bs-target="#sever-r8" type="button" role="tab" aria-controls="sever-r8" aria-selected="false">Ardent 8</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="sever-r4-tab" data-bs-toggle="pill" data-bs-target="#sever-r4" type="button" role="tab" aria-controls="sever-r4" aria-selected="false">Brave 4</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="sever-fin-tab" data-bs-toggle="pill" data-bs-target="#sever-fin" type="button" role="tab" aria-controls="sever-fin" aria-selected="true">Finals</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade" id="sever-r16" role="tabpanel" aria-labelledby="sever-r16-tab" tabindex="0">
+            <h2>Sever League - Bound Sixteen Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1.html"><h3>Grandle V. Robe Knight</h3><img src="img/GrandleVRobe.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2.html"><h3>Pond V. Delila Gida</h3><img src="img/PondVDelila.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/3.html"><h3>Volcanis V. Shana</h3><img src="img/VolcanisVShana.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/4.html"><h3>Sparrow V. Kendo</h3><img src="img/SparrowVKendo.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/5.html"><h3>Mac Knight V. Flower</h3><img src="img/Macabre_KnightVFlower.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/6.html"><h3>Lit Knight V. Lunar Knight</h3><img src="img/LitVLunar.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/7.html"><h3>Yosh V. Mouse</h3><img src="img/YoshVMouse.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/8.html"><h3>Seth V. Franker</h3><img src="img/FrankerVSeth.png" class="img-fluid" alt=""></a></div>
             </div>
-          </div>
 
-          <h2>Sever League - Ardent Eight Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1a.html"><h3>Grandle V. Pond</h3><img src="img/2/GVM-Round-2-v-Grandle-Pond.png" class="img-fluid" alt="Grandle V. Pond"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2a.html"><h3>The Ripper V. Shana</h3><img src="img/2/GVM-Round-2-v-Ripper-Shana.png" class="img-fluid" alt="The Ripper V. Shana"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/3a.html"><h3>Flower V. Lunar Knight</h3><img src="img/2/GVM-Round-2-v-Flow-LunarKnight.png" class="img-fluid" alt="Flower V. Lunar Knight"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/4a.html"><h3>Seth V. Yosh</h3><img src="img/2/GVM-Round-2-v-Seth-Yosh.png" class="img-fluid" alt="Seth V. Yosh"></a></div>
-          </div>
-
-          <h2>Sever League - Ardent Eight Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-8-results.png" data-title="Sever League - Ardent 8 Results">
-                <img src="img/sever-bracket-8-results.png" class="img-fluid" alt="Sever Ardent 8 Results">
-              </button>
-              <h3 class="h4">Sever League</h3>
+            <h2>Sever League - Bound Sixteen Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/sever-bracket-16-results.png" data-title="Sever League - Bound 16 Results">
+                  <img src="img/sever-bracket-16-results.png" class="img-fluid d-block" alt="Sever Bound 16 Results">
+                </button>
+                <h3 class="h4">Sever League</h3>
+              </div>
             </div>
-          </div>
-
-          <h2>Sever League - Brave Four Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1b.html"><h3>Grandle V. The Ripper</h3><img src="img/2/GVM-Round-3-v-Grandle-Ripper.png" class="img-fluid" alt="Grandle V. The Ripper"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2b.html"><h3>Yosh V. Flower</h3><img src="img/2/GVM-Round-3-v-Yosh-Flower.png" class="img-fluid" alt="Yosh V. Flower"></a></div>
-          </div>
-
-          <h2>Sever League - Brave Four Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-4-results.png" data-title="Sever League - Brave 4 Results">
-                <img src="img/sever-bracket-4-results.png" class="img-fluid" alt="Sever Brave 4 Results">
-              </button>
-              <h3 class="h4">Sever League</h3>
             </div>
-          </div>
+            <div class="tab-pane fade" id="sever-r8" role="tabpanel" aria-labelledby="sever-r8-tab" tabindex="0">
+            <h2>Sever League - Ardent Eight Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1a.html"><h3>Grandle V. Pond</h3><img src="img/2/GVM-Round-2-v-Grandle-Pond.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2a.html"><h3>The Ripper V. Shana</h3><img src="img/2/GVM-Round-2-v-Ripper-Shana.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/3a.html"><h3>Flower V. Lunar Knight</h3><img src="img/2/GVM-Round-2-v-Flow-LunarKnight.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/4a.html"><h3>Seth V. Yosh</h3><img src="img/2/GVM-Round-2-v-Seth-Yosh.png" class="img-fluid" alt=""></a></div>
+            </div>
 
-          <h2>Sever League - Sever Finals</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/sever4.html"><h3>Grandle V. Flower</h3><img src="img/2/GVM-Round-4-v-Grandle-Flower.png" class="img-fluid" alt="Grandle V. Flower"></a></div>
-          </div>
+            <h2>Sever League - Ardent Eight Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/sever-bracket-8-results.png" data-title="Sever League - Ardent 8 Results">
+                  <img src="img/sever-bracket-8-results.png" class="img-fluid d-block" alt="Sever Ardent 8 Results">
+                </button>
+                <h3 class="h4">Sever League</h3>
+              </div>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="sever-r4" role="tabpanel" aria-labelledby="sever-r4-tab" tabindex="0">
+            <h2>Sever League - Brave Four Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/1b.html"><h3>Grandle V. The Ripper</h3><img src="img/2/GVM-Round-3-v-Grandle-Ripper.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/1/2b.html"><h3>Yosh V. Flower</h3><img src="img/2/GVM-Round-3-v-Yosh-Flower.png" class="img-fluid" alt=""></a></div>
+            </div>
 
-          <h2>Sever League - Sever Finals Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/sever-bracket-5-results.png" data-title="Sever League - Sever Finals Results">
-                <img src="img/sever-bracket-5-results.png" class="img-fluid" alt="Sever Finals Results">
-              </button>
-              <h3 class="h4">Sever League</h3>
+            <h2>Sever League - Brave Four Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/sever-bracket-4-results.png" data-title="Sever League - Brave 4 Results">
+                  <img src="img/sever-bracket-4-results.png" class="img-fluid d-block" alt="Sever Brave 4 Results">
+                </button>
+                <h3 class="h4">Sever League</h3>
+              </div>
+            </div>
+            </div>
+            <div class="tab-pane fade show active" id="sever-fin" role="tabpanel" aria-labelledby="sever-fin-tab" tabindex="0">
+            <h2>Sever League - Sever Finals</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/sever4.html"><h3>Grandle V. Flower</h3><img src="img/2/GVM-Round-4-v-Grandle-Flower.png" class="img-fluid" alt=""></a></div>
+            </div>
+
+            <h2>Sever League - Sever Finals Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/sever-bracket-5-results.png" data-title="Sever League - Sever Finals Results">
+                  <img src="img/sever-bracket-5-results.png" class="img-fluid d-block" alt="Sever Finals Results">
+                </button>
+                <h3 class="h4">Sever League</h3>
+              </div>
+            </div>
             </div>
           </div>
         </div>
 
-        <div id="rigor" class="container-fluid tab-pane pt-4">
+        <div id="rigor" class="container-fluid tab-pane pt-4" role="tabpanel" aria-labelledby="rigor-tab">
           <div class="row d-flex justify-content-around mb-5">
             <div class="col-lg-6 col-md-12">
               <h2>Bound Sixteen Bracket</h2>
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/SwordSayers_brackets_full-ALL-R.png" data-title="Rigor League - Bound 16 Bracket">
-                <img src="img/SwordSayers_brackets_full-ALL-R.png" class="img-fluid" alt="Right Bracket">
+              <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/SwordSayers_brackets_full-ALL-R.png" data-title="Rigor League - Bound 16 Bracket">
+                <img src="img/SwordSayers_brackets_full-ALL-R.png" class="img-fluid d-block" alt="Right Bracket">
               </button>
               <h3 class="h4">Rigor League</h3>
             </div>
             <div class="col-lg-6 col-md-12 promo-col">
               <h2>SwordS Rigor Promo</h2>
-              <iframe class="promo-video" width="100%" height="305" src="https://www.youtube.com/embed/cFNwQwHzRUM?si=P_K5vs5ZmMZbQogE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe class="promo-video" src="https://www.youtube.com/embed/cFNwQwHzRUM?si=P_K5vs5ZmMZbQogE" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
           </div>
 
-          <h2>Rigor League - Bound Sixteen Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1.html"><h3>Ignis V. Stormheart</h3><img src="img/IgnisVStormheart.png" class="img-fluid" alt="Ignis V. Stormheart"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2.html"><h3>Demoni V. Toth</h3><img src="img/DemoniVToth.png" class="img-fluid" alt="Demoni V. Toth"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/3.html"><h3>Quint V. Bruno</h3><img src="img/QuintVBruno.png" class="img-fluid" alt="Quint V. Bruno"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/4.html"><h3>Bastion V. Fara</h3><img src="img/BastionVFara.png" class="img-fluid" alt="Bastion V. Fara"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/5.html"><h3>Samson V. Voorhies</h3><img src="img/SamsonVVoorhies.png" class="img-fluid" alt="Samson V. Voorhies"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/6.html"><h3>Eln-Delila V. Tesha</h3><img src="img/TeshaVEln-Delila.png" class="img-fluid" alt="Eln-Delila V. Tesha"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/7.html"><h3>Chris V. Sordin</h3><img src="img/ChrisVSordin.png" class="img-fluid" alt="Chris V. Sordin"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/8.html"><h3>Lars V. Maxither</h3><img src="img/LarsVMaxither.png" class="img-fluid" alt="Lars V. Maxither"></a></div>
-          </div>
-
-          <h2>Rigor League - Bound Sixteen Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigor-bracket-16-results.png" data-title="Rigor League - Bound 16 Results">
-                <img src="img/rigor-bracket-16-results.png" class="img-fluid" alt="Rigor Bound 16 Results">
-              </button>
-              <h3 class="h4">Rigor League</h3>
+          <ul class="nav nav-pills round-pills justify-content-center gap-2 mb-4" role="tablist" aria-label="Rigor League rounds">
+            <li class="nav-item" role="presentation"><button class="nav-link" id="rigor-r16-tab" data-bs-toggle="pill" data-bs-target="#rigor-r16" type="button" role="tab" aria-controls="rigor-r16" aria-selected="false">Bound 16</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="rigor-r8-tab" data-bs-toggle="pill" data-bs-target="#rigor-r8" type="button" role="tab" aria-controls="rigor-r8" aria-selected="false">Ardent 8</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="rigor-r4-tab" data-bs-toggle="pill" data-bs-target="#rigor-r4" type="button" role="tab" aria-controls="rigor-r4" aria-selected="false">Brave 4</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="rigor-fin-tab" data-bs-toggle="pill" data-bs-target="#rigor-fin" type="button" role="tab" aria-controls="rigor-fin" aria-selected="true">Finals</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade" id="rigor-r16" role="tabpanel" aria-labelledby="rigor-r16-tab" tabindex="0">
+            <h2>Rigor League - Bound Sixteen Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1.html"><h3>Ignis V. Stormheart</h3><img src="img/IgnisVStormheart.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2.html"><h3>Demoni V. Toth</h3><img src="img/DemoniVToth.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/3.html"><h3>Quint V. Bruno</h3><img src="img/QuintVBruno.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/4.html"><h3>Bastion V. Fara</h3><img src="img/BastionVFara.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/5.html"><h3>Samson V. Voorhies</h3><img src="img/SamsonVVoorhies.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/6.html"><h3>Eln-Delila V. Tesha</h3><img src="img/TeshaVEln-Delila.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/7.html"><h3>Chris V. Sordin</h3><img src="img/ChrisVSordin.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/8.html"><h3>Lars V. Maxither</h3><img src="img/LarsVMaxither.png" class="img-fluid" alt=""></a></div>
             </div>
-          </div>
 
-          <h2>Rigor League - Ardent Eight Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1a.html"><h3>Ignis V. Demoni</h3><img src="img/2/GVM-Round-2-v-Ignis-Demoni.png" class="img-fluid" alt="Ignis V. Demoni"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2a.html"><h3>Bruno V. Bastion</h3><img src="img/2/GVM-Round-2-v-Bruno-Bastion.png" class="img-fluid" alt="Bruno V. Bastion"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/3a.html"><h3>Delila V. Samson</h3><img src="img/2/GVM-Round-2-v-Delila-Samson.png" class="img-fluid" alt="Delila V. Samson"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/4a.html"><h3>Maxither V. Chris</h3><img src="img/2/GVM-Round-2-v-Maxither-Chris.png" class="img-fluid" alt="Maxither V. Chris"></a></div>
-          </div>
-
-          <h2>Rigor League - Ardent Eight Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-8-results.png" data-title="Rigor League - Ardent 8 Results">
-                <img src="img/rigorr-bracket-8-results.png" class="img-fluid" alt="Rigor Ardent 8 Results">
-              </button>
-              <h3 class="h4">Rigor League</h3>
+            <h2>Rigor League - Bound Sixteen Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/rigor-bracket-16-results.png" data-title="Rigor League - Bound 16 Results">
+                  <img src="img/rigor-bracket-16-results.png" class="img-fluid d-block" alt="Rigor Bound 16 Results">
+                </button>
+                <h3 class="h4">Rigor League</h3>
+              </div>
             </div>
-          </div>
-
-          <h2>Rigor League - Brave Four Matchups</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1b.html"><h3>Ignis V. Bruno</h3><img src="img/2/GVM-Round-3-v-Ignis-Bruno.png" class="img-fluid" alt="Ignis V. Bruno"></a></div>
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2b.html"><h3>Maxither V. Delila</h3><img src="img/2/GVM-Round-3-v-Maxither-Delila.png" class="img-fluid" alt="Maxither V. Delila"></a></div>
-          </div>
-
-          <h2>Rigor League - Brave Four Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-4-results.png" data-title="Rigor League - Brave 4 Results">
-                <img src="img/rigorr-bracket-4-results.png" class="img-fluid" alt="Rigor Brave 4 Results">
-              </button>
-              <h3 class="h4">Rigor League</h3>
             </div>
-          </div>
+            <div class="tab-pane fade" id="rigor-r8" role="tabpanel" aria-labelledby="rigor-r8-tab" tabindex="0">
+            <h2>Rigor League - Ardent Eight Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1a.html"><h3>Ignis V. Demoni</h3><img src="img/2/GVM-Round-2-v-Ignis-Demoni.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2a.html"><h3>Bruno V. Bastion</h3><img src="img/2/GVM-Round-2-v-Bruno-Bastion.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/3a.html"><h3>Delila V. Samson</h3><img src="img/2/GVM-Round-2-v-Delila-Samson.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/4a.html"><h3>Maxither V. Chris</h3><img src="img/2/GVM-Round-2-v-Maxither-Chris.png" class="img-fluid" alt=""></a></div>
+            </div>
 
-          <h2>Rigor League - Rigor Finals</h2>
-          <div class="row g-3 d-flex justify-content-around mb-5">
-            <div class="col-lg-3 col-12"><a class="league-a" href="rounds/rigor4.html"><h3>Ignis V. Maxither</h3><img src="img/2/GVM-Round-4-v-Ignis-Maxither.png" class="img-fluid" alt="Ignis V. Maxither"></a></div>
-          </div>
+            <h2>Rigor League - Ardent Eight Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/rigorr-bracket-8-results.png" data-title="Rigor League - Ardent 8 Results">
+                  <img src="img/rigorr-bracket-8-results.png" class="img-fluid d-block" alt="Rigor Ardent 8 Results">
+                </button>
+                <h3 class="h4">Rigor League</h3>
+              </div>
+            </div>
+            </div>
+            <div class="tab-pane fade" id="rigor-r4" role="tabpanel" aria-labelledby="rigor-r4-tab" tabindex="0">
+            <h2>Rigor League - Brave Four Matchups</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/1b.html"><h3>Ignis V. Bruno</h3><img src="img/2/GVM-Round-3-v-Ignis-Bruno.png" class="img-fluid" alt=""></a></div>
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/2/2b.html"><h3>Maxither V. Delila</h3><img src="img/2/GVM-Round-3-v-Maxither-Delila.png" class="img-fluid" alt=""></a></div>
+            </div>
 
-          <h2>Rigor League - Rigor Finals Results</h2>
-          <div class="row d-flex justify-content-around mb-5">
-            <div class="col-lg-6 col-md-12">
-              <button type="button" class="beaut p-0 d-block w-100 bracket-open" data-img="img/rigorr-bracket-5-results.png" data-title="Rigor League - Rigor Finals Results">
-                <img src="img/rigorr-bracket-5-results.png" class="img-fluid" alt="Rigor Finals Results">
-              </button>
-              <h3 class="h4">Rigor League</h3>
+            <h2>Rigor League - Brave Four Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/rigorr-bracket-4-results.png" data-title="Rigor League - Brave 4 Results">
+                  <img src="img/rigorr-bracket-4-results.png" class="img-fluid d-block" alt="Rigor Brave 4 Results">
+                </button>
+                <h3 class="h4">Rigor League</h3>
+              </div>
+            </div>
+            </div>
+            <div class="tab-pane fade show active" id="rigor-fin" role="tabpanel" aria-labelledby="rigor-fin-tab" tabindex="0">
+            <h2>Rigor League - Rigor Finals</h2>
+            <div class="row g-3 d-flex justify-content-around mb-5">
+              <div class="col-lg-3 col-12"><a class="league-a" href="rounds/rigor4.html"><h3>Ignis V. Maxither</h3><img src="img/2/GVM-Round-4-v-Ignis-Maxither.png" class="img-fluid" alt=""></a></div>
+            </div>
+
+            <h2>Rigor League - Rigor Finals Results</h2>
+            <div class="row d-flex justify-content-around mb-5">
+              <div class="col-lg-6 col-md-12">
+                <button type="button" class="beaut p-0 d-block w-100 bg-transparent bracket-open" data-img="img/rigorr-bracket-5-results.png" data-title="Rigor League - Rigor Finals Results">
+                  <img src="img/rigorr-bracket-5-results.png" class="img-fluid d-block" alt="Rigor Finals Results">
+                </button>
+                <h3 class="h4">Rigor League</h3>
+              </div>
+            </div>
             </div>
           </div>
         </div>
 
       </div>
 
-      <h2>Final Match - Sever V. Rigor</h2>
-      <div class="row d-flex justify-content-center mb-4">
-        <div class="col-lg-4 col-md-6 col-12"><a class="league-a" href="rounds/finals.html"><h3>Grandle V. Ignis</h3><img src="img/conflict.jpg" class="img-fluid" alt="Final Battle: Grandle V. Ignis"></a></div>
-      </div>
     </div>
 
-    <div id="chars" class="container-fluid active tab-pane show">
+    <div id="chars" class="container-fluid tab-pane" role="tabpanel" aria-labelledby="chars-tab">
       <h2>All Fighters</h2>
       <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" id="castFilters" role="group" aria-label="Filter fighters by region">
         <button type="button" class="btn btn-cta-outline active" data-filter="all" aria-pressed="true">All Cities</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="ab" aria-pressed="false">Abya Yala</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="lords" aria-pressed="false">Lords</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="kreis" aria-pressed="false">Kreis</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="ottom" aria-pressed="false">Ottom</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="hanor" aria-pressed="false">Hanor</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="grad" aria-pressed="false">Gradiis</button>
-        <button type="button" class="btn btn-cta-outline" data-filter="unknown" aria-pressed="false">Unknown</button>
       </div>
       <div class="container">
         <div id="castGrid" class="row g-3 mb-4"></div>
       </div>
     </div>
 
+    <div id="rules" class="container tab-pane rules-v2" role="tabpanel" aria-labelledby="rules-tab">
+      <div class="col-lg-9 col-12 mx-auto py-4">
+        <p class="rules-intro"><span class="rls">The SwordSayers:</span> Anyone who picks up a weapon or balls their fists to fight for the Gold and Glory. The Prizes if you are lucky enough to make it to the end are both promising and life altering. Enter all who are skilled enough to claim victory. Many deadly duels await.</p>
+
+        <section class="rules-block" aria-labelledby="rulesTitle">
+          <h2 id="rulesTitle" class="rules-heading">SwordSayers Rules</h2>
+          <ol class="rule-list">
+            <li class="rule-card"><span class="rule-num" aria-hidden="true">1</span><div><h3 class="rule-title">Entrance Requirement</h3><p>Fighters must have achieved a significant level of prowess by either defeating a Final Boss or 100 Lord level opponents.</p></div></li>
+            <li class="rule-card"><span class="rule-num" aria-hidden="true">2</span><div><h3 class="rule-title">Tier Equality</h3><p>Fighters cannot exceed the tier of their opponent, unless the opponent has the capability to exceed it themselves. This ensures a fair and balanced match.</p></div></li>
+            <li class="rule-card"><span class="rule-num" aria-hidden="true">3</span><div><h3 class="rule-title">Limited Lethality</h3><p>Each fighter is permitted one kill per tournament. Any subsequent kills will result in immediate stoppage and inspection and may lead to disqualification. Kills do not include total eradication, extermination, or obliteration.</p></div></li>
+            <li class="rule-card"><span class="rule-num" aria-hidden="true">4</span><div><h3 class="rule-title">No Holding Back</h3><p>If a fighter purposefully holds back in their confrontation, neither participant will advance. This rule encourages full commitment and intensity in each bout.</p></div></li>
+            <li class="rule-card"><span class="rule-num" aria-hidden="true">5</span><div><h3 class="rule-title">No Interference</h3><p>Any interference during a bout will lead to an immediate stoppage and inspection and may lead to disqualification(s). The fight will restart once the commotion has been cleared.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="rules-block" aria-labelledby="prizesTitle">
+          <h2 id="prizesTitle" class="rules-heading">SwordSayers Prizes</h2>
+          <p class="rules-intro"><span class="rls">The Spoils:</span> Everyone who has made it to the SwordSayers Ardent Eight are guaranteed a prize even if they don't make it to the Finals, win and become a Final Boss.</p>
+          <div class="row g-3">
+            <div class="col-12"><div class="prize-card prize-grand h-100"><span class="prize-rank">1</span><h3 class="rule-title">Grand Prize</h3><p>Final Boss coronation for whoever wins everything. This person will get the land, money and responsibilities that any Final Boss would. Their rule of the free world would begin after the AllKing's reign ends.</p></div></div>
+            <div class="col-12"><div class="prize-card prize-runner h-100"><span class="prize-rank">2</span><h3 class="rule-title">Runner Up</h3><p>A Lordship promotion. This comes with some influence, land and money as well. Once the Newest Final Boss becomes King, this person would then become the current Final Boss.</p></div></div>
+            <div class="col-md-4 col-12"><div class="prize-card prize-lesser h-100"><span class="prize-rank">3</span><h3 class="rule-title">Lesser Prize One</h3><p>Mentorship at the Mastery Swordfighting Academy. Build the best weapons and armor. Train with some of the best fighters in the world.</p></div></div>
+            <div class="col-md-4 col-12"><div class="prize-card prize-lesser h-100"><span class="prize-rank">4</span><h3 class="rule-title">Lesser Prize Two</h3><p>Weaponry Package of some of the items showcased during the Tournament.</p></div></div>
+            <div class="col-md-4 col-12"><div class="prize-card prize-lesser h-100"><span class="prize-rank">5</span><h3 class="rule-title">Lesser Prize Three</h3><p>A moderate cash prize.</p></div></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="row g-3 justify-content-center mb-4">
+        <div class="col-lg-3 col-md-4 col-8 text-center">
+          <button type="button" class="bracket-open poster-open p-0 border-0 bg-transparent w-100" data-img="img/SwordSayers_Poster_sm_3.png" data-title="GVM Poster 1">
+            <img src="img/SwordSayers_Poster_sm_3.png" class="img-fluid" alt="GVM Poster 1" loading="lazy">
+          </button>
+          <h3 class="h6 mt-2">GVM Poster 1</h3>
+        </div>
+        <div class="col-lg-3 col-md-4 col-8 text-center">
+          <button type="button" class="bracket-open poster-open p-0 border-0 bg-transparent w-100" data-img="img/SwordSayers_Poster_sm_1.png" data-title="GVM Poster 2">
+            <img src="img/SwordSayers_Poster_sm_1.png" class="img-fluid" alt="GVM Poster 2" loading="lazy">
+          </button>
+          <h3 class="h6 mt-2">GVM Poster 2</h3>
+        </div>
+        <div class="col-lg-3 col-md-4 col-8 text-center">
+          <button type="button" class="bracket-open poster-open p-0 border-0 bg-transparent w-100" data-img="img/SwordSayers_Poster_sm_2.png" data-title="GVM Poster 3">
+            <img src="img/SwordSayers_Poster_sm_2.png" class="img-fluid" alt="GVM Poster 3" loading="lazy">
+          </button>
+          <h3 class="h6 mt-2">GVM Poster 3</h3>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
-<section class="container-full deep book-hero" aria-labelledby="bookHeroTitle">
+<section class="container moments mb-5" aria-labelledby="momentsTitle">
+  <h2 id="momentsTitle" class="moments-title text-center mb-4">Tournament Moments</h2>
+  <div class="row g-3">
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/grandle-faceoff-sm.jpg" data-title="Grandle faces off">
+        <img src="img/moments/grandle-faceoff-sm.jpg" class="img-fluid w-100" alt="Grandle faces off" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/ignis-faceoff-sm.jpg" data-title="Ignis faces off">
+        <img src="img/moments/ignis-faceoff-sm.jpg" class="img-fluid w-100" alt="Ignis faces off" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/grandle-fist-sm.jpg" data-title="Grandle's Golden Gloves">
+        <img src="img/moments/grandle-fist-sm.jpg" class="img-fluid w-100" alt="Grandle's Golden Gloves" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/ignis-smile-sm.jpg" data-title="Ignis Weber smiles">
+        <img src="img/moments/ignis-smile-sm.jpg" class="img-fluid w-100" alt="Ignis Weber smiles" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/shana-ripper-fin.jpg" data-title="The Ripper stands over Shana">
+        <img src="img/moments/shana-ripper-fin.jpg" class="img-fluid w-100" alt="The Ripper stands over Shana" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/shana-grandle-fin.jpg" data-title="Grandle holds Shana">
+        <img src="img/moments/shana-grandle-fin.jpg" class="img-fluid w-100" alt="Grandle holds Shana" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/flow-grandle-loyalty-sm.jpg" data-title="Flower and Grandle">
+        <img src="img/moments/flow-grandle-loyalty-sm.jpg" class="img-fluid w-100" alt="Flower and Grandle" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/the-ripper-resting.jpg" data-title="The Ripper rests">
+        <img src="img/moments/the-ripper-resting.jpg" class="img-fluid w-100" alt="The Ripper rests" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/pond-profile.jpg" data-title="Pond, the Young God">
+        <img src="img/moments/pond-profile.jpg" class="img-fluid w-100" alt="Pond, the Young God" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/seth-loyalty.jpg" data-title="Seth, the Olan Knight">
+        <img src="img/moments/seth-loyalty.jpg" class="img-fluid w-100" alt="Seth, the Olan Knight" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/samson-loyalty-sm.jpg" data-title="Samson">
+        <img src="img/moments/samson-loyalty-sm.jpg" class="img-fluid w-100" alt="Samson" loading="lazy">
+      </button>
+    </div>
+    <div class="col-lg-3 col-6">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="img/moments/yosh-kendo-ready-sm.jpg" data-title="Yosh and Kendo">
+        <img src="img/moments/yosh-kendo-ready-sm.jpg" class="img-fluid w-100" alt="Yosh and Kendo" loading="lazy">
+      </button>
+    </div>
+  </div>
+</section>
+<section class="book-hero" aria-labelledby="bookHeroTitle">
   <div class="book-hero-bg" aria-hidden="true">
     <div class="book-hero-art"></div>
     <div class="book-hero-rays"></div>
@@ -535,7 +631,7 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-0 pb-4">
-        <img id="bracketModalImg" src="" alt="" loading="eager" decoding="async">
+        <img id="bracketModalImg" alt="" loading="eager" decoding="async">
       </div>
     </div>
   </div>

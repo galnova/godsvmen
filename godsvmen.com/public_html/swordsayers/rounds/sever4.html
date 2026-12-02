@@ -44,22 +44,22 @@
               </ul>
             </li>
             <li class="nav-item dropdown" id="megamenuParent">
-              <a class="nav-link dropdown-toggle active fw-semibold" href="#" id="tournDropdown" role="button"
+              <button class="nav-link dropdown-toggle active" type="button" id="tournDropdown"
                  data-bs-toggle="dropdown"
                  data-bs-auto-close="outside"
                  aria-expanded="false"
                  aria-current="page">
                 SWORDSAYERS
-              </a>
+              </button>
               <div class="dropdown-menu megamenu" id="swordsMegamenu" aria-labelledby="tournDropdown">
                 <div class="accordion accordion-flush" id="accordionFlushExample">
                   <div class="accordion-item">
                     <h2 class="accordion-header" id="flush-headingOne">
-                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="true" aria-controls="flush-collapseOne">
                         <span>Sever League</span>
                       </button>
                     </h2>
-                    <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div id="flush-collapseOne" class="accordion-collapse collapse show" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
                       <div class="accordion-body">
                         <div class="row g-3">
                           <div class="col-lg-3 col-12">
@@ -115,11 +115,11 @@
                   </div>
                   <div class="accordion-item">
                     <h2 class="accordion-header" id="flush-headingTwo">
-                      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="true" aria-controls="flush-collapseTwo">
+                      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
                         <span>Rigor League</span>
                       </button>
                     </h2>
-                    <div id="flush-collapseTwo" class="accordion-collapse collapse show" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                    <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
                       <div class="accordion-body">
                         <div class="row g-3">
                           <div class="col-lg-3 col-12">
@@ -134,7 +134,7 @@
                                 <li><a href="2/5.html">Samson V. Voorhies</a></li>
                                 <li><a href="2/6.html">Eln-Delila V. Tesha</a></li>
                                 <li><a href="2/7.html">Sordin V. Christopher</a></li>
-                                <li><a href="2/8.html">Lunar V. Maxither</a></li>
+                                <li><a href="2/8.html">Lars V. Maxither</a></li>
                               </ul>
                             </div>
                           </div>
@@ -246,7 +246,7 @@
 
 			<hr>
 <!-- Sample dialog: Grandle V. Flower -->
-<div class="col-xs-12 col-lg-8 float-start char_wrap grandle s-card">
+<div class="col-lg-8 float-start char_wrap grandle s-card">
 	<div class="prof">
 		<img class="face-flip" src="../../img/char/grandle_gvm_char.png" alt="Grandle">
 	</div>
@@ -259,7 +259,7 @@
 	<button type="button" class="nuest" aria-expanded="false" aria-label="Show the rest of the quote"></button>
 </div>
 
-<div class="col-xs-12 col-lg-8 float-end char_wrap flower rght s-card">
+<div class="col-lg-8 float-end char_wrap flower rght s-card">
 	<div class="prof">
 		<img src="../img/flower-pro-pic-2.png" alt="Flower">
 	</div>
@@ -272,7 +272,7 @@
 	<button type="button" class="nuest" aria-expanded="false" aria-label="Show the rest of the quote"></button>
 </div>
 
-<div class="col-xs-12 col-lg-8 float-start char_wrap grandle s-card">
+<div class="col-lg-8 float-start char_wrap grandle s-card">
 	<div class="prof">
 		<img class="face-flip" src="../../img/char/grandle_gvm_char.png" alt="Grandle">
 	</div>
@@ -281,6 +281,17 @@
 			<span class="t_show">Lights out for you, then. Loaded up with <i class="imp"><strong>Robe Ammo</strong></i> and ready!</span>
 		</p>
 	</div>
+</div>
+<div class="clearfix"></div>
+<!-- Moments -->
+<hr>
+<h3 class="h4 text-center mb-3">Moments</h3>
+<div class="row g-3 justify-content-center mb-4">
+    <div class="col-lg-4 col-md-6 col-10">
+      <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="../img/moments/flow-grandle-loyalty-sm.jpg" data-title="Flower and Grandle">
+        <img src="../img/moments/flow-grandle-loyalty-sm.jpg" class="img-fluid w-100" alt="Flower and Grandle" loading="lazy">
+      </button>
+    </div>
 </div>
     </section>
   </main>
@@ -304,7 +315,7 @@
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-0 pb-4">
-        <img id="bracketModalImg" src="" alt="" loading="eager" decoding="async" class="img-fluid w-100">
+        <img id="bracketModalImg" alt="" loading="eager" decoding="async" class="img-fluid w-100">
       </div>
     </div>
   </div>

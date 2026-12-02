@@ -1,18 +1,381 @@
-/* PREVIEW ONLY: round pills inside the Sever and Rigor tabs. Loaded by swordsayers/index-preview.html. */
-.round-pills .nav-link {
+/* PREVIEW ONLY. Loaded by swordsayers/index-preview.html. */
+
+/* Round pills (Sever and Rigor tabs) and city filter buttons (Characters tab): maroon pill buttons. */
+.round-pills .nav-link,
+#chars #castFilters .btn {
   color: var(--gvm-primary);
   background: var(--gvm-white);
   border: 2px solid var(--gvm-primary);
   border-radius: 999px;
   font-weight: 600;
-  padding: .4rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  line-height: 1;
 }
+#chars #castFilters .btn { --bs-btn-focus-shadow-rgb: 113, 33, 33; }
 .round-pills .nav-link:hover,
-.round-pills .nav-link:focus-visible {
+#chars #castFilters .btn:hover {
   background: var(--gvm-gold-soft);
   color: var(--gvm-ink);
 }
-.round-pills .nav-link.active {
+.round-pills .nav-link.active,
+#chars #castFilters .btn.active {
   background: var(--gvm-primary);
   color: var(--gvm-white);
 }
+
+/* Visible keyboard focus: gold on the dark page (main tabs), maroon on the white panels. */
+#myTab .nav-link:focus-visible,
+#myTab2 .nav-link:focus-visible {
+  outline: 3px solid var(--gvm-tertiary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.round-pills .nav-link:focus-visible,
+#chars #castFilters .btn:focus-visible {
+  outline: 3px solid var(--gvm-primary);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Space above the content of each tab. global.css zeroes tab-pane padding, so this needs !important. */
+#portfolio > .tab-pane,
+#match > .tab-content > .tab-pane {
+  padding-top: 1.5rem !important;
+}
+
+/* Round headings (Matchups, Results, Finals) centered in each league tab. */
+.round-pills + .tab-content h2 { text-align: center; }
+
+/* Gold divider between sections. */
+.round-pills,
+.round-pills + .tab-content .tab-pane > h2:not(:first-child) { position: relative; }
+.round-pills::before,
+.round-pills + .tab-content .tab-pane > h2:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 80%;
+  height: 3px;
+  background: var(--gvm-tertiary);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Extra room around the lines: padding (margins would merge with the 3rem gap above), line centered in the 5rem gap. */
+.round-pills,
+.round-pills + .tab-content .tab-pane > h2:not(:first-child) { padding-top: 2rem; }
+/* Offsets measured so the visible space above and below each line is equal. */
+.round-pills::before { top: -13px; }
+.round-pills + .tab-content .tab-pane > h2:not(:first-child)::before { top: -5.5px; }
+
+/* Inactive tabs: no white top edge, so no gray corner pokes out beside it. Border sizes stay the same, so nothing shifts. */
+#myTab .nav-link:not(.active),
+#myTab2 .nav-link:not(.active) {
+  border-top-color: transparent;
+  transition: background-color .15s ease;
+}
+/* Hover: soft gold fill like the round buttons. The borders stay put (the shared hover adds white side lines that flicker). */
+#myTab .nav-link:not(.active):hover,
+#myTab2 .nav-link:not(.active):hover,
+#myTab .nav-link:not(.active):focus,
+#myTab2 .nav-link:not(.active):focus {
+  background-color: var(--gvm-gold-soft);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+/* Active tab on this page: gold top border, gold outer arrow, maroon inner arrow. */
+#myTab .nav-link.active,
+#myTab2 .nav-link.active { border-top-color: var(--gvm-tertiary) !important; }
+#myTab .nav-link.active::before,
+#myTab2 .nav-link.active::before { border-top-color: var(--gvm-tertiary); }
+#myTab .nav-link.active::after,
+#myTab2 .nav-link.active::after { border-top-color: var(--gvm-primary); }
+
+/* Phone menu: the header stays at the top, so a tall open menu scrolls inside itself instead of running off the screen. */
+@media (max-width: 991.98px) {
+  .gvm-header .navbar-collapse {
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: .75rem;
+    scrollbar-width: none;
+  }
+  .gvm-header .navbar-collapse::-webkit-scrollbar { display: none; }
+  /* Thin line under the logo bar, so the menu reads as sliding under it. */
+  .gvm-header .navbar-collapse.show { border-top: 1px solid rgba(113, 33, 33, .25); }
+  /* Keep the Back to top button off the open menu. */
+  body:has(.gvm-header .navbar-collapse.show) #backToTop { display: none; }
+}
+
+/* Phones: the three main tabs and the four round pills each fit on one line. */
+@media (max-width: 576px) {
+  .round-pills,
+  #myTab { flex-wrap: nowrap; }
+  .round-pills { gap: .35rem !important; }
+  #myTab { overflow-x: visible; }
+  .round-pills .nav-item,
+  #myTab .nav-item { flex: 1 1 0; min-width: 0; }
+  #myTab .nav-item { max-width: none; }
+  .round-pills .nav-link,
+  #myTab .nav-link { width: 100%; font-size: .85rem; }
+  .round-pills .nav-link {
+    padding: 0 .25rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  #myTab .nav-link { padding: 18px 2px; white-space: nowrap; }
+}
+
+/* Final-match spotlight above the main tabs. The frame comes from .beaut. */
+.final-spotlight-art { box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .35); }
+.final-spotlight-kicker {
+  margin-bottom: .25rem;
+  color: var(--gvm-tertiary);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.final-spotlight-title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: .75rem;
+}
+.final-spotlight-sub {
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+.final-spotlight .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding-block: 0 1px;
+  line-height: 1;
+}
+.final-spotlight .btn:focus-visible {
+  outline: 3px solid var(--gvm-gold);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Rules tab. Light version is the default; add rules-dark to #rules for the dark version. */
+.rules-v2 .rules-intro {
+  text-align: center;
+  font-size: 1.05rem;
+  margin-bottom: 1.75rem;
+}
+.rules-v2 .rules-block { margin-bottom: 3rem; }
+.rules-v2 .rules-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--gvm-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: 1.35rem;
+}
+.rules-v2 .rules-heading::before,
+.rules-v2 .rules-heading::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--gvm-tertiary);
+}
+.rules-v2 .rule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.rules-v2 .rule-card,
+.rules-v2 .prize-card {
+  background: var(--gvm-white);
+  border: 1px solid rgba(43, 18, 15, .18);
+  box-shadow: 0 .25rem .75rem rgba(43, 18, 15, .08);
+}
+.rules-v2 .rule-card {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 6px solid var(--gvm-primary);
+}
+.rules-v2 .rule-num,
+.rules-v2 .prize-rank {
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--gvm-primary);
+  color: var(--gvm-gold);
+  font-weight: 700;
+  line-height: 1;
+}
+.rules-v2 .rule-num {
+  display: flex;
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.75rem;
+  padding-bottom: .08em; /* the digits sit low in the font; this centers them in the circle */
+}
+.rules-v2 .rule-title {
+  margin: 0 0 .35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gvm-primary);
+}
+.rules-v2 .rule-card p,
+.rules-v2 .prize-card p { margin: 0; }
+.rules-v2 .prize-card {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-top: 6px solid var(--gvm-primary);
+  text-align: center;
+}
+.rules-v2 .prize-rank {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: .5rem;
+}
+.rules-v2 .prize-grand {
+  padding: 2rem;
+  border: 3px solid var(--gvm-tertiary);
+  border-top-width: 10px;
+  background: linear-gradient(180deg, #fff7e6, var(--gvm-white));
+}
+.rules-v2 .prize-grand .prize-rank {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  background: var(--gvm-tertiary);
+  color: var(--gvm-ink);
+}
+.rules-v2 .prize-grand .rule-title { font-size: 1.6rem; }
+/* Runner-up silver: dark enough for white text (4.98:1). */
+.rules-v2 .prize-runner { border-top-color: #6b7079; }
+.rules-v2 .prize-runner .prize-rank { background: #6b7079; color: var(--gvm-white); }
+.rules-v2 .poster-open img { box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .25); }
+
+@media (max-width: 576px) {
+  .rules-v2 .rule-card {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: .9rem;
+    padding: 1rem;
+  }
+  .rules-v2 .rule-num { width: 2.75rem; height: 2.75rem; font-size: 1.25rem; }
+  .rules-v2 .prize-grand { padding: 1.5rem 1rem; }
+}
+
+/* Dark version of the Rules cards. */
+.rules-dark .rule-card,
+.rules-dark .prize-card {
+  background: #241210;
+  color: #f3e6d8;
+  border-color: rgba(214, 164, 58, .35);
+}
+.rules-dark .rule-card { border-left-color: var(--gvm-tertiary); }
+.rules-dark .prize-card { border-top-color: var(--gvm-primary); }
+.rules-dark .rule-title { color: var(--gvm-gold); }
+.rules-dark .rule-num { background: var(--gvm-tertiary); color: var(--gvm-ink); }
+.rules-dark .prize-grand {
+  background: linear-gradient(180deg, #3a1512, #241210);
+  border-color: var(--gvm-tertiary);
+}
+.rules-dark .prize-runner { border-top-color: #6b7079; }
+
+/* Characters tab fighter cards. Light version is the default; add cast-dark to #castGrid for the dark version. */
+#chars #castGrid .card {
+  border: 2px solid var(--gvm-primary);
+  border-radius: .5rem;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+#chars #castGrid .card:hover,
+#chars #castGrid .card:focus-within {
+  border-color: var(--gvm-tertiary);
+  box-shadow: 0 .75rem 1.75rem rgba(43, 18, 15, .25) !important;
+}
+#chars #castGrid button[data-open] {
+  border-bottom: 4px solid var(--gvm-tertiary) !important;
+}
+#chars #castGrid .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 1rem;
+}
+#chars #castGrid .card-body h3 {
+  margin: 0 -1rem .6rem !important;
+  padding: .7rem 1rem;
+  background: var(--gvm-primary);
+  color: var(--gvm-gold);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+#chars #castGrid .card-body .text-muted {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.6rem;
+  line-height: 1;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  background: #f4ece4;
+  color: var(--gvm-ink) !important;
+  font-size: .8rem;
+}
+#chars #castGrid .card-body ul li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .3rem 0;
+  line-height: 1.35;
+  border-bottom: 1px solid rgba(43, 18, 15, .1);
+  text-align: right;
+}
+#chars #castGrid .card-body ul li:last-child { border-bottom: 0; }
+#chars #castGrid .card-body ul li strong {
+  flex: none;
+  color: var(--gvm-primary);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  text-align: left;
+}
+#chars #castGrid .card-body > div:last-child { margin-top: auto !important; padding-top: 1rem; }
+/* Bio buttons: maroon outline, maroon text, no fill. */
+#chars #castGrid .card-body .btn {
+  --bs-btn-color: var(--cta-outline-fg);
+  --bs-btn-bg: var(--cta-outline-bg);
+  --bs-btn-border-color: var(--cta-outline-border);
+  --bs-btn-hover-color: var(--cta-outline-fg-hover);
+  --bs-btn-hover-bg: var(--cta-outline-bg-hover);
+  --bs-btn-hover-border-color: var(--cta-outline-border-hover);
+  --bs-btn-active-color: var(--cta-outline-fg-hover);
+  --bs-btn-active-bg: var(--cta-outline-bg-hover);
+  --bs-btn-active-border-color: var(--cta-outline-border-hover);
+  --bs-btn-focus-shadow-rgb: 113, 33, 33;
+  border-width: 2px;
+  font-weight: 600;
+  padding-block: .45rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  #chars #castGrid .card { transition: none; }
+}
+
+/* Dark version of the fighter cards. */
+#chars #castGrid.cast-dark .card { background: #241210; color: #f3e6d8; }
+#chars #castGrid.cast-dark .card-body h3 { background: #3a1512; }
+#chars #castGrid.cast-dark .card-body .text-muted { background: rgba(214, 164, 58, .18); color: var(--gvm-gold-soft) !important; }
+#chars #castGrid.cast-dark .card-body ul li { border-bottom-color: rgba(214, 164, 58, .2); }
+#chars #castGrid.cast-dark .card-body ul li strong { color: var(--gvm-tertiary); }

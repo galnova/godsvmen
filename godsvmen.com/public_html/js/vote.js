@@ -86,6 +86,7 @@
       lockPanel, voteResults, voteConfirmModal, voteModalName, voteConfirmBtn;
 
   let pendingVoteChar = null;
+  let modalOpener = null;   // the fighter button that opened the confirm modal
 
   /* ── Helpers ─────────────────────────────────────────────────── */
 
@@ -180,6 +181,7 @@
     pendingVoteChar = char;
     if (voteConfirmModal && voteModalName) {
       voteModalName.textContent = char.name;
+      modalOpener = document.activeElement;
       voteConfirmModal.show();
     } else {
       castVote(char);
@@ -248,7 +250,13 @@
         banner.textContent   = 'Choose a fighter and cast your vote';
         banner.dataset.state = 'idle';
 
+        // The undo button is about to be hidden; keep keyboard focus on the page.
+        const undoHadFocus = lockPanel.contains(document.activeElement);
         unlockPreview();
+        if (undoHadFocus) {
+          const firstFighter = grid.querySelector('button.cs-cell');
+          if (firstFighter) firstFighter.focus();
+        }
 
         grid.querySelectorAll('.cs-cell--voted').forEach(function (cell) {
           cell.classList.remove('cs-cell--voted');
@@ -356,6 +364,13 @@
     try {
       const modalEl = document.getElementById('voteConfirmModal');
       voteConfirmModal = modalEl ? new bootstrap.Modal(modalEl) : null;
+      // Opened from script, so Bootstrap won't return focus: send it back to the fighter.
+      if (modalEl) {
+        modalEl.addEventListener('hidden.bs.modal', function () {
+          if (modalOpener && modalOpener.isConnected) modalOpener.focus();
+          modalOpener = null;
+        });
+      }
     } catch (e) {
       voteConfirmModal = null;
     }
