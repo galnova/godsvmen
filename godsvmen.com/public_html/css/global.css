@@ -1,5 +1,5 @@
 :root {
-  --gvm-active:            var(--gvm-primary);
+  --gvm-active:            var(--gvm-tertiary); /* active tab: gold top border and caret */
   --gvm-primary:           #712121;
   --gvm-secondary:         #1c6172;
   --gvm-secondary-hover:   #247a8f;  /* lighter on hover so buttons stand out on the dark page */

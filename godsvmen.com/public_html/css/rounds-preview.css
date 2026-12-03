@@ -89,14 +89,6 @@
   border-right-color: transparent;
 }
 
-/* Active tab on this page: gold top border, gold outer arrow, maroon inner arrow. */
-#myTab .nav-link.active,
-#myTab2 .nav-link.active { border-top-color: var(--gvm-tertiary) !important; }
-#myTab .nav-link.active::before,
-#myTab2 .nav-link.active::before { border-top-color: var(--gvm-tertiary); }
-#myTab .nav-link.active::after,
-#myTab2 .nav-link.active::after { border-top-color: var(--gvm-primary); }
-
 /* Phone menu: the header stays at the top, so a tall open menu scrolls inside itself instead of running off the screen. */
 @media (max-width: 991.98px) {
   .gvm-header .navbar-collapse {

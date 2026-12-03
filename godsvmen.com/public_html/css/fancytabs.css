@@ -74,7 +74,7 @@
 #myTab2 .nav-link.active::after {
   border-left: 15px solid transparent;
   border-right: 15px solid transparent;
-  border-top: 12px solid var(--gvm-tertiary-hover);
+  border-top: 12px solid var(--gvm-primary);
   z-index: 4;
 }
 
