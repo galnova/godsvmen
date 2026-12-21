@@ -17,6 +17,12 @@
 
   const isSwordsayersPage = () => window.location.pathname.includes("/swordsayers");
 
+  // Paths in gvm.js are relative to the site root; GVM.url makes them full addresses.
+  const url = (p) => (window.GVM?.url ? window.GVM.url(p) : p);
+  const characters = () => window.GVM?.characters || [];
+  const characterById = (id) => characters().find((c) => c.id === id);
+  const bioUrl = (c) => (c?.page ? url(`characters/${c.id}.html`) : "");
+
   // ─── Shared helpers ────────────────────────────────────────────────────────
 
   // Rebuilds a filter bar: keeps its "All" button, adds one button per value,
@@ -137,7 +143,7 @@
       col.className = GRID_COL;
       col.dataset.char = charsOf(it).map(norm).join("|");
       if (it.featured) col.dataset.featured = "1";
-      const dir = `img/${it.charArtYear}/`;
+      const dir = url(`img/${it.charArtYear}/`);
       const hasExt = /\.[a-z0-9]+$/i.test(it.charArtName || "");
       const src = dir + it.charArtName + (hasExt ? "" : ".png");
       const thumb = it.charArtThumb ? dir + it.charArtThumb : src;
@@ -173,16 +179,15 @@
     const gridEl = $("#castGrid");
     if (!gridEl || gridEl.children.length) return;
 
-    const fighters = window.GVM?.fighters || [];
     const roster = isSwordsayersPage();
     let data;
     if (roster) {
-      // Swordsayers: the tournament roster
-      data = window.GVM?.ofighters?.length ? window.GVM.ofighters : fighters;
+      // Swordsayers: the tournament roster, in its own order
+      data = (window.GVM?.swordsayers?.roster || []).map(characterById).filter(Boolean);
     } else {
-      // Story pages: fighters whose stories list includes the grid's data-story
+      // Story pages: characters whose stories list includes the grid's data-story
       const story = norm(gridEl.dataset.story);
-      data = story ? fighters.filter((f) => (f.stories || []).map(norm).includes(story)) : [];
+      data = story ? characters().filter((c) => (c.stories || []).map(norm).includes(story)) : [];
     }
     if (!data.length) return;
 
@@ -199,14 +204,15 @@
         .map(([k, v]) => `<li><strong>${k}:</strong> ${escHtml(v)}</li>`)
         .join("");
       // Only the Swordsayers roster links to bio pages.
-      const bio = roster && it.bio
-        ? `<div class="mt-3"><a class="${BIO_BTN_CLASS}" href="${escHtml(it.bio)}">${escHtml(it.name)}'s Bio</a></div>`
+      const bio = roster && it.page
+        ? `<div class="mt-3"><a class="${BIO_BTN_CLASS}" href="${escHtml(bioUrl(it))}">${escHtml(it.name)}'s Bio</a></div>`
         : "";
+      const img = url(it.img);
       col.innerHTML = `
         <article class="card h-100 shadow-sm overflow-hidden">
           <button type="button" class="p-0 border-0 bg-transparent text-start" data-open="1"
-                  data-img="${escHtml(it.img || "")}" data-title="${escHtml(title)}" aria-label="Open ${escHtml(title)} full size">
-            <img src="${escHtml(it.img || "")}" class="img-fluid w-100" alt="" loading="lazy" decoding="async">
+                  data-img="${escHtml(img)}" data-title="${escHtml(title)}" aria-label="Open ${escHtml(title)} full size">
+            <img src="${escHtml(img)}" class="img-fluid w-100" alt="" loading="lazy" decoding="async">
           </button>
           <div class="card-body">
             <h3 class="h5 mb-1">${escHtml(title)}</h3>
@@ -230,6 +236,135 @@
     }
   };
 
+  // The SWORDSAYERS header menu, built from GVM.swordsayers.menu into #swordsMegamenu.
+  // The league that lists the current page starts open; on other pages, the first one.
+  const initMegamenu = () => {
+    const menuEl = $("#swordsMegamenu");
+    const leagues = window.GVM?.swordsayers?.menu || [];
+    if (!menuEl || !leagues.length) return;
+
+    // Cloudflare Pages serves "x.html" as "x" and "dir/index.html" as "dir/", so compare without those.
+    const bare = (u) => u.split(/[?#]/)[0].replace(/(\/index)?\.html$/, "").replace(/\/$/, "");
+    const here = bare(window.location.href);
+    const linksOf = (lg) => lg.links || (lg.rounds || []).flatMap((r) => r.links);
+    const openIdx = Math.max(0, leagues.findIndex((lg) => linksOf(lg).some(([, p]) => bare(url(p)) === here)));
+    const NUM = ["One", "Two", "Three", "Four", "Five", "Six"];
+    const list = (links, cls) =>
+      `<ul class="${cls}">${links.map(([text, p]) => `<li><a href="${escHtml(url(p))}">${escHtml(text)}</a></li>`).join("")}</ul>`;
+
+    const items = leagues.map((lg, i) => {
+      const n = NUM[i] || String(i + 1);
+      const open = i === openIdx;
+      const body = lg.rounds
+        ? `<div class="row g-3">${lg.rounds.map((r) => `
+            <div class="col-lg-3 col-12">
+              <div class="col-megamenu">
+                <h3 class="title">${escHtml(r.title)}</h3>
+                ${list(r.links, "list-unstyled")}
+              </div>
+            </div>`).join("")}
+          </div>`
+        : `<div class="col-megamenu">${list(lg.links, "list-unstyled mb-0")}</div>`;
+      return `
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="flush-heading${n}">
+            <button class="accordion-button${open ? "" : " collapsed"}" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapse${n}" aria-expanded="${open}" aria-controls="flush-collapse${n}">
+              <span>${escHtml(lg.league)}</span>
+            </button>
+          </h2>
+          <div id="flush-collapse${n}" class="accordion-collapse collapse${open ? " show" : ""}" aria-labelledby="flush-heading${n}" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">${body}</div>
+          </div>
+        </div>`;
+    });
+    menuEl.innerHTML = `<div class="accordion accordion-flush" id="accordionFlushExample">${items.join("")}</div>`;
+  };
+
+  // Character bio pages: <main data-character="id"> is filled from that character's
+  // entry in GVM.characters (its page fields, plus the card fields for the profile).
+  const initCharacterPage = () => {
+    const mainEl = $("main[data-character]");
+    if (!mainEl) return;
+    const c = characterById(mainEl.dataset.character);
+    const p = c?.page;
+    if (!p) {
+      mainEl.innerHTML = `<div class="char-hero py-4"><div class="container"><p class="bio-text">Character not found.</p></div></div>`;
+      return;
+    }
+    const e = escHtml;
+    const title = p.title || c.fullname || c.name;
+    const people = (list) => list.map((x) => (x.id ? `<a href="${e(url(`characters/${x.id}.html`))}">${e(x.name)}</a>` : e(x.name))).join(", ");
+    const rows = [
+      ["House", c.house],
+      ["Origin", c.cityname],
+      ["Style", c.style],
+      ["Weapon", c.weapon],
+      ["Personality", c.personality],
+    ].map(([k, v]) => `<li><strong>${k}</strong>${e(v)}</li>`);
+    if (p.allies?.length) rows.push(`<li><strong>Ally</strong>${people(p.allies)}</li>`);
+    if (p.rivals?.length) rows.push(`<li><strong>Rival</strong>${people(p.rivals)}</li>`);
+
+    const s = p.stats || {};
+    const stats = [["Strength", s.strength], ["Speed", s.speed], ["Intelligence", s.intelligence], ["Durability", s.durability], ["Special Ability", s.special]]
+      .map(([k, v]) => `
+                  <div class="stat-row"><span class="stat-label">${k}</span><span class="stat-pct" aria-hidden="true">${Number(v) || 0}%</span></div>
+                  <div class="progress" role="progressbar" aria-label="${k}" aria-valuenow="${Number(v) || 0}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar"></div></div>`)
+      .join("");
+
+    // Moves: the regular moves in a grid; a finishing move (FM) gets a wider slot.
+    const moves = (p.moves || []).map((m) => {
+      const label = `${c.name}: ${m.title}`;
+      const col = /^FM/i.test(m.title) ? "col-12 col-md-6" : "col-6 col-md-3";
+      return `
+            <div class="${col}">
+              <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="${e(url(m.img))}" data-title="${e(label)}">
+                <img src="${e(url(m.img))}" class="img-fluid w-100" alt="${e(label)}" loading="lazy" decoding="async">
+              </button>
+            </div>`;
+    }).join("");
+    const movesHtml = moves
+      ? `
+          <h2 class="h3 bio-heading mt-4">Moves</h2>
+          <div class="row g-2 justify-content-center mt-1">${moves}
+          </div>`
+      : "";
+
+    mainEl.innerHTML = `
+  <div class="char-hero py-2 py-md-4">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-9 col-lg-7 d-flex flex-column">
+          <h1 class="mb-0">${e(title)}</h1>
+          <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100" data-img="${e(url(p.match.img))}" data-title="${e(p.match.title)}">
+            <img src="${e(url(p.match.img))}" class="img-fluid w-100" alt="${e(p.match.alt)}">
+          </button>
+          <div class="portfolio-info mb-2 mb-md-4">
+            <h2>Profile</h2>
+            <ul>${rows.join("")}</ul>
+          </div>
+          <h2 class="h3 bio-heading mt-2 mt-md-4">Introduction</h2>
+          <p class="bio-text">${p.intro || ""}</p>
+          <div class="card char">
+            <div class="power-header">${e(title)}'s Power Level</div>
+            <div class="row g-0">
+              <div class="col-md-4 p-0">
+                <button type="button" class="bracket-open p-0 border-0 bg-transparent w-100 h-100" data-img="${e(url(p.fullImg))}" data-title="${e(title)} Full">
+                  <img src="${e(url(p.fullImg))}" class="char-img" alt="Full character illustration">
+                </button>
+              </div>
+              <div class="col-md-8">
+                <div class="card-body p-3">
+                  <p class="char-desc">${e(p.desc)}</p>${stats}
+                </div>
+              </div>
+            </div>
+          </div>${movesHtml}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  };
+
   // Round-page quote cards: the caret button swaps the first and second half of the quote.
   const initCharToggle = () => {
     document.addEventListener("click", (e) => {
@@ -249,6 +384,8 @@
 
   const boot = () => {
     initContact();
+    initMegamenu();
+    initCharacterPage();
     initFooter();
     initGallery();
     initCast();
