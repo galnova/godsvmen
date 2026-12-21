@@ -1,5 +1,5 @@
 :root {
-  --gvm-active:            var(--gvm-primary);
+  --gvm-active:            var(--gvm-tertiary); /* active tab: gold top border and caret */
   --gvm-primary:           #712121;
   --gvm-secondary:         #1c6172;
   --gvm-secondary-hover:   #247a8f;  /* lighter on hover so buttons stand out on the dark page */
@@ -221,12 +221,6 @@ body.gvm #contact .btn-cta-outline {
 
 .gvm .navbar .nav-link.active { color: var(--gvm-nav-link-active); }
 
-.gvm .nav-link.active {
-  background-image: url(http://greyvoth.com/A20/pattern1.png);
-  background-repeat: repeat;
-  background-attachment: fixed;
-}
-
 .nav-tabs {
   margin-top: 15px;
   border-bottom: 1px solid rgba(43, 18, 15, .18);
@@ -262,9 +256,6 @@ body.gvm #contact .btn-cta-outline {
 
 .nav-tabs .nav-item.show .nav-link,
 .nav-tabs .nav-link.active {
-  background-image: url(http://greyvoth.com/2020/wht-bg.png);
-  background-repeat: repeat;
-  background-attachment: inherit;
   border-radius: 0;
   border-top: solid 2px var(--gvm-active) !important;
   width: 100%;
@@ -833,7 +824,7 @@ svg {
 .progress-bar { background: var(--gvm-primary); border-radius: 2px; width: var(--bar-w, 0%); }
 
 /* Bar widths come from the value screen readers already announce (aria-valuenow, 0-100),
-   so markup never needs an inline width. Used by character power levels and vote results. */
+   so markup never needs an inline width. Used by character power levels. */
 [role="progressbar"][aria-valuenow="0"] { --bar-w: 0%; }
 [role="progressbar"][aria-valuenow="1"] { --bar-w: 1%; }
 [role="progressbar"][aria-valuenow="2"] { --bar-w: 2%; }
