@@ -1132,6 +1132,9 @@ window.GVM.contact = `
       </div>
       <div class="row justify-content-center g-3">
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
+          <a href="https://www.patreon.com/greyvoth/posts/gods-v-men-72-158167008" class="btn btn-cta-secondary w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">Digital Artbook - $10</a>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-auto d-flex">
           <a href="https://www.amazon.com/dp/B0DPVTSXRN" class="btn btn-cta-secondary w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">GVM Merch</a>
         </div>
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
@@ -1141,7 +1144,7 @@ window.GVM.contact = `
           <a href="https://www.amazon.com/dp/B0F276HNG7" class="btn btn-cta-tertiary w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">Drawsesh Merch</a>
         </div>
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
-          <a href="https://svc.lulu.com/?items=389d697f-d994-4966-a283-708763e5ae14" class="btn btn-cta-tertiary w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">Artbook on Lulu</a>
+          <a href="https://svc.lulu.com/?items=389d697f-d994-4966-a283-708763e5ae14" class="btn btn-cta-tertiary w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">PrintedArtbook - $30</a>
         </div>
         <div class="col-12 col-sm-6 col-lg-auto d-flex">
           <a href="https://www.tiktok.com/@greyvoth" class="btn btn-cta-outline w-100 px-3 py-3" target="_blank" rel="noopener noreferrer">TikTok</a>
