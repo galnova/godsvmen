@@ -26,42 +26,8 @@
 
   <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-cta-secondary" href="#main">Skip to content</a>
 
-  <header class="sticky-top gvm-header" id="header">
-    <nav class="navbar navbar-expand-lg" aria-label="Main">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="Gods V. Men Home">
-          <img src="img/gvm-logo-long.png" alt="GVM logo" class="gvm-logo">
-        </a>
-
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gvmNav" aria-controls="gvmNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="gvmNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            <li class="nav-item">
-              <a class="nav-link" href="https://greyvoth.com">Greyvoth</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">GVM</a>
-            </li>
-            <li class="nav-item dropdown">
-              <button class="nav-link dropdown-toggle" type="button" id="storiesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                Stories
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="storiesDropdown">
-                <li><a class="dropdown-item" href="asunder/">Asunder</a></li>
-                <li><a class="dropdown-item" href="swordsayers/">Swordsayers</a></li>
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
+  <header class="sticky-top gvm-header" id="header"></header>
+  <script src="js/nav.js"></script>
 
   <main id="main" class="pb-4">
 
@@ -163,7 +129,7 @@
                   <h3 class="h5 mb-2">Lore</h3>
                   <p class="mb-0">
                     <strong class="d-block mb-1">The Country of Magic</strong>
-                    The Weber’s home country. It’s home to the biggest united army. Weber’s Lit Knights and Dover’s Eln Acolytes reside here. The birthplace of magic sets the rules for magical creatures, enchanted weapons, and general magic usage around the world. Many towns in Lore float.
+                    The Weber's home country. It's home to the biggest united army. Weber's Lit Knights and Dover's Eln Acolytes reside here. The birthplace of magic sets the rules for magical creatures, enchanted weapons, and general magic usage around the world. Many towns in Lore float.
                   </p>
                 </div>
               </article>
@@ -178,7 +144,7 @@
                   <h3 class="h5 mb-2">Hanor</h3>
                   <p class="mb-0">
                     <strong class="d-block mb-1">Land of GOD</strong>
-                    Hanor is the God Dover’s land. He summons the AllKing once a year and demands tributes. This ritual is called God’s Call and usually involves a sadistic act and human sacrifices.
+                    Hanor is the God Dover's land. He summons the AllKing once a year and demands tributes. This ritual is called God's Call and usually involves a sadistic act and human sacrifices.
                   </p>
                 </div>
               </article>
@@ -215,35 +181,6 @@
     </div>
     <a href="#top" class="btn btn-cta-secondary position-fixed bottom-0 end-0 m-3 d-none" id="backToTop" aria-label="Back to top">↑</a>
   </footer>
-
-
-  <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content bg-dark text-white border-0">
-        <div class="modal-header border-0">
-          <h2 class="modal-title h5" id="galleryModalTitle"></h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-0 pb-4">
-          <img id="galleryModalImg" alt="" class="w-100" decoding="async">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal fade" id="worldModal" tabindex="-1" aria-labelledby="worldModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-xl">
-      <div class="modal-content bg-dark text-white border-0">
-        <div class="modal-header border-0">
-          <h2 class="modal-title h5" id="worldModalTitle"></h2>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body p-0 pb-4">
-          <img id="worldModalImg" alt="" class="w-100" decoding="async">
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/gvm.js"></script>

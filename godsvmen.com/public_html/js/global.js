@@ -44,46 +44,100 @@
     });
   };
 
-  // Opens an image in one of the page's lightbox modals.
-  // The modal is opened from script, so Bootstrap doesn't know the trigger:
-  // send keyboard focus back to it ourselves when the modal closes.
-  const showImage = (modalEl, title, src, opener) => {
-    if (!modalEl || typeof bootstrap === "undefined") return false;
-    const img = modalEl.querySelector(".modal-body img");
-    modalEl.querySelector(".modal-title").textContent = title;
-    img.alt = title;
-    img.src = src;
-    if (opener) {
-      modalEl.addEventListener("hidden.bs.modal", () => {
-        if (opener.isConnected) opener.focus();
-      }, { once: true });
-    }
-    bootstrap.Modal.getOrCreateInstance(modalEl).show();
-    return true;
+  // ─── Image popup ───────────────────────────────────────────────────────────
+
+  // One popup for every clickable image on the site, built here so pages don't need their own copy.
+  // A trigger is any of these; the large image comes from data-img (or a link's href)
+  // and the title from data-title (or the image's alt text).
+  const IMAGE_TRIGGERS = ".bracket-open, .world-open, #galleryGrid [data-open], #castGrid [data-open]";
+
+  const buildImageModal = () => {
+    const el = document.createElement("div");
+    el.className = "modal fade";
+    el.id = "imageModal";
+    el.tabIndex = -1;
+    el.setAttribute("aria-labelledby", "imageModalTitle");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content bg-dark text-white border-0">
+          <div class="modal-header border-0">
+            <h2 class="modal-title h5" id="imageModalTitle" aria-live="polite"></h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0 pb-4">
+            <img id="imageModalImg" alt="" class="img-fluid w-100" decoding="async">
+            <button type="button" class="carousel-control-prev w-50 justify-content-start px-2" data-step="-1" aria-label="Previous image">
+              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="carousel-control-next w-50 justify-content-end px-2" data-step="1" aria-label="Next image">
+              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+    return el;
   };
 
-  // One click handler for every image trigger on the site.
-  const initImageModals = () => {
+  const initImageModal = () => {
+    if (typeof bootstrap === "undefined") return;
+    let modalEl = null;
+    let opener = null;
+    let items = [];
+    let index = 0;
+
+    const srcOf = (el) => el.dataset.img || el.getAttribute("href") || "";
+    const titleOf = (el) => el.dataset.title || el.querySelector("img")?.alt || "Image";
+
+    // The outermost tab an image is in, or null outside tabs.
+    const tabOf = (el) => {
+      let tab = null;
+      for (let t = el.closest(".tab-pane"); t; t = t.parentElement.closest(".tab-pane")) tab = t;
+      return tab;
+    };
+
+    const show = (i) => {
+      index = (i + items.length) % items.length;
+      const title = titleOf(items[index]);
+      const img = $("#imageModalImg", modalEl);
+      $("#imageModalTitle", modalEl).textContent = title;
+      img.alt = title;
+      img.src = srcOf(items[index]);
+    };
+
+    const build = () => {
+      modalEl = buildImageModal();
+      // Tap the left or right half of the image, or use the arrow keys.
+      modalEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-step]");
+        if (btn) show(index + Number(btn.dataset.step));
+      });
+      modalEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "ArrowRight") show(index + 1);
+      });
+      modalEl.addEventListener("hidden.bs.modal", () => {
+        // Drop the large image so it doesn't linger in memory, and since the popup
+        // is opened from script, send keyboard focus back ourselves.
+        $("#imageModalImg", modalEl).removeAttribute("src");
+        if (opener?.isConnected) opener.focus();
+      });
+    };
+
     document.addEventListener("click", (e) => {
-      const card = e.target.closest("#galleryGrid [data-open], #castGrid [data-open]");
-      if (card) {
-        const modalEl = card.closest("#galleryGrid") ? $("#galleryModal") : ($("#castModal") || $("#bracketModal"));
-        showImage(modalEl, card.dataset.title || "", card.dataset.img || "", card);
-        return;
-      }
-      const bracket = e.target.closest(".bracket-open");
-      if (bracket) {
-        showImage($("#bracketModal"), bracket.dataset.title || "", bracket.dataset.img || "", bracket);
-        return;
-      }
-      const world = e.target.closest(".world-open");
-      if (world && showImage($("#worldModal"), world.querySelector("img")?.alt || "World Image", world.getAttribute("href") || "", world)) {
-        e.preventDefault();
-      }
-    });
-    // Drop the large image when a modal closes so it doesn't linger in memory.
-    $$(".modal .modal-body img").forEach((img) => {
-      img.closest(".modal").addEventListener("hidden.bs.modal", () => img.removeAttribute("src"));
+      const trigger = e.target.closest(IMAGE_TRIGGERS);
+      if (!trigger) return;
+      e.preventDefault();
+      if (!modalEl) build();
+      opener = trigger;
+      // Page through the images showing in the same tab, or on the page if there are no tabs.
+      // Filtered-out images and closed tabs are skipped.
+      const tab = tabOf(trigger);
+      items = $$(IMAGE_TRIGGERS).filter((el) => el.getClientRects().length && tabOf(el) === tab);
+      $$("[data-step]", modalEl).forEach((b) => b.classList.toggle("d-none", items.length < 2));
+      show(items.indexOf(trigger));
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
     });
   };
 
@@ -157,10 +211,11 @@
 
     const apply = (filterVal) => {
       const f = norm(filterVal);
+      // Layout resets the column's classes, so it has to run before d-none is applied.
+      $$("[data-featured]", gridEl).forEach((col) => layoutFeatured(col, f === "all"));
       $$("[data-char]", gridEl).forEach((col) => {
         col.classList.toggle("d-none", !(f === "all" || col.dataset.char.split("|").includes(f)));
       });
-      $$("[data-featured]", gridEl).forEach((col) => layoutFeatured(col, f === "all"));
     };
 
     const chars = [...new Set(data.flatMap(charsOf))].sort((a, b) => a.localeCompare(b));
@@ -252,7 +307,7 @@
     initFooter();
     initGallery();
     initCast();
-    initImageModals();
+    initImageModal();
     initCharToggle();
   };
 
