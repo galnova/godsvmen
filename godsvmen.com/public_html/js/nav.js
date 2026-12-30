@@ -88,10 +88,13 @@
   // This file is in js/, so the main folder is one level up. Works from any page depth.
   const root = new URL("../", document.currentScript.src);
   const url = (path) => new URL(path, root).href;
-  // Current page from the main folder: "" is the home page, "grand/" is Grand.
-  const page = window.location.pathname.slice(root.pathname.length).replace(/index\.html$/, "");
-  const inTournament = page.startsWith("swordsayers/");
-  const onVote = page === "vote.html";
+  // Cloudflare serves "x.html" as "x" and "dir/index.html" as "dir/", so compare without those endings.
+  const bare = (path) => path.replace(/(^|\/)index(\.html)?$/, "$1").replace(/\.html$/, "").replace(/\/$/, "");
+  // Current page from the main folder: "" is the home page, "grand" is Grand.
+  const page = bare(window.location.pathname.slice(root.pathname.length));
+  const isPage = (path) => page === bare(path);
+  const isUnder = (path) => isPage(path) || page.startsWith(`${bare(path)}/`);
+  const inTournament = isUnder("swordsayers/");
 
   // ─── Markup ────────────────────────────────────────────────────────────────
 
@@ -101,12 +104,12 @@
     </li>`;
 
   const storyLink = ([label, path]) => {
-    const active = page.startsWith(path);
-    const current = page === path ? "page" : "true";
+    const active = isUnder(path);
+    const current = isPage(path) ? "page" : "true";
     return `<li><a class="dropdown-item${active ? " active" : ""}"${active ? ` aria-current="${current}"` : ""} href="${url(path)}">${label}</a></li>`;
   };
 
-  const storyOpen = !inTournament && STORIES.some(([, path]) => page.startsWith(path));
+  const storyOpen = !inTournament && STORIES.some(([, path]) => isUnder(path));
   const stories = `
     <li class="nav-item dropdown">
       <button class="nav-link dropdown-toggle${storyOpen ? " active" : ""}" type="button" id="storiesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
@@ -126,7 +129,7 @@
     </div>`;
 
   // The megamenu starts open on the league this page belongs to, or the first one.
-  const openLeague = Math.max(0, LEAGUES.findIndex(({ columns }) => columns.some(({ links }) => links.some(([, path]) => path === page))));
+  const openLeague = Math.max(0, LEAGUES.findIndex(({ columns }) => columns.some(({ links }) => links.some(([, path]) => isPage(path)))));
 
   const league = ({ name, columns }, i) => {
     const open = i === openLeague;
@@ -173,8 +176,7 @@
             ${navLink("GVM", url("index.html"), page === "")}
             ${stories}
             ${inTournament ? megamenu() : ""}
-            ${navLink("Contact", onVote ? url("index.html#contact") : "#contact")}
-            ${onVote ? navLink("Fan Vote", url("vote.html"), true) : ""}
+            ${navLink("Contact", "#contact")}
           </ul>
         </div>
       </div>
