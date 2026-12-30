@@ -485,6 +485,28 @@ body.gvm #contact .btn-cta-outline {
   align-items: center;
 }
 
+/* Popup arrows: a solid badge that reads on light and dark art. Each button covers
+   half the image, so the phone's tap highlight is off to stop half the image flashing. */
+#imageModal [data-step] {
+  opacity: 1;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#imageModal [data-step] > span {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--gvm-white);
+  border-radius: 50%;
+  background-color: var(--gvm-ink);
+  background-size: 1rem 1rem;
+}
+
+#imageModal [data-step]:focus-visible > span {
+  outline: 3px solid var(--gvm-tertiary);
+  outline-offset: 2px;
+}
+
 #castGrid button[data-open],
 #castGrid .card,
 #castGrid .card-img-top,

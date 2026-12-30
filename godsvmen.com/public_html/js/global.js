@@ -74,10 +74,10 @@
           <div class="modal-body p-0 pb-4">
             <img id="imageModalImg" alt="" class="img-fluid w-100" decoding="async">
             <button type="button" class="carousel-control-prev w-50 justify-content-start px-2" data-step="-1" aria-label="Previous image">
-              <span class="carousel-control-prev-icon bg-dark rounded-circle" aria-hidden="true"></span>
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             </button>
             <button type="button" class="carousel-control-next w-50 justify-content-end px-2" data-step="1" aria-label="Next image">
-              <span class="carousel-control-next-icon bg-dark rounded-circle" aria-hidden="true"></span>
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
             </button>
           </div>
         </div>
@@ -122,6 +122,23 @@
       modalEl.addEventListener("keydown", (e) => {
         if (e.key === "ArrowLeft") show(index - 1);
         if (e.key === "ArrowRight") show(index + 1);
+      });
+      // Swipe: left for the next image, right for the previous one. Mostly vertical
+      // drags, pinches and drags around a zoomed-in screen are left to the browser.
+      const bodyEl = $(".modal-body", modalEl);
+      let start = null;
+      bodyEl.addEventListener("touchstart", (e) => {
+        const zoomed = (window.visualViewport?.scale || 1) > 1.01;
+        start = e.touches.length === 1 && !zoomed ? e.touches[0] : null;
+      }, { passive: true });
+      bodyEl.addEventListener("touchend", (e) => {
+        if (!start || items.length < 2) return;
+        const dx = e.changedTouches[0].clientX - start.clientX;
+        const dy = e.changedTouches[0].clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        e.preventDefault(); // so the swipe doesn't also count as a tap
+        show(index + (dx < 0 ? 1 : -1));
       });
       modalEl.addEventListener("hidden.bs.modal", () => {
         // Drop the large image so it doesn't linger in memory, and since the popup
