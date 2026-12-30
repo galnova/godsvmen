@@ -21,46 +21,8 @@
 
   <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-cta-secondary" href="#main">Skip to content</a>
 
-  <header class="sticky-top gvm-header" id="header">
-    <nav class="navbar navbar-expand-lg">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html" aria-label="Gods V. Men Home">
-          <img src="../../img/gvm-logo-long.png" alt="GVM logo" class="gvm-logo">
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#gvmNav" aria-controls="gvmNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="gvmNav">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            <li class="nav-item"><a class="nav-link" href="https://greyvoth.com">Greyvoth</a></li>
-            <li class="nav-item"><a class="nav-link" href="../../index.html">GVM</a></li>
-            <li class="nav-item dropdown">
-              <button class="nav-link dropdown-toggle" type="button" id="storiesDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                Stories
-              </button>
-              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="storiesDropdown">
-                <li><a class="dropdown-item" href="../../asunder/">Asunder</a></li>
-                <li><a class="dropdown-item active" aria-current="true" href="../../swordsayers/">Swordsayers</a></li>
-              </ul>
-            </li>
-            <li class="nav-item dropdown" id="megamenuParent">
-              <button class="nav-link dropdown-toggle active" type="button" id="tournDropdown"
-                 data-bs-toggle="dropdown"
-                 data-bs-auto-close="outside"
-                 aria-expanded="false"
-                 aria-current="page">
-                SWORDSAYERS
-              </button>
-              <div class="dropdown-menu megamenu" id="swordsMegamenu" aria-labelledby="tournDropdown"></div>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-  </header>
+  <header class="sticky-top gvm-header" id="header"></header>
+  <script src="../../js/nav.js"></script>
 
   <main id="main" class="py-4">
     <section class="container">
@@ -165,22 +127,6 @@
     </div>
     <a href="#top" class="btn btn-cta-secondary position-fixed bottom-0 end-0 m-3 d-none" id="backToTop" aria-label="Back to top">↑</a>
   </footer>
-
-
-
-<div class="modal fade" id="bracketModal" tabindex="-1" aria-labelledby="bracketModalTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content bg-dark text-white border-0">
-      <div class="modal-header border-0">
-        <h2 class="modal-title h5" id="bracketModalTitle"></h2>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-0 pb-4">
-        <img id="bracketModalImg" alt="" loading="eager" decoding="async" class="img-fluid w-100">
-      </div>
-    </div>
-  </div>
-</div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="../../js/gvm.js"></script>

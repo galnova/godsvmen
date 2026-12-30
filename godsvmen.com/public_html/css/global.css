@@ -470,10 +470,7 @@ body.gvm #contact .btn-cta-outline {
 #gallery a { cursor: pointer !important; }
 #gallery a img { border: solid 3px var(--gvm-primary); }
 
-#galleryModalImg,
-#castModalImg,
-#worldModalImg,
-#bracketModalImg {
+#imageModalImg {
   display: block;
   max-width: 100%;
   max-height: 75vh;
@@ -482,10 +479,7 @@ body.gvm #contact .btn-cta-outline {
   object-fit: contain;
 }
 
-#galleryModal .modal-body,
-#castModal .modal-body,
-#worldModal .modal-body,
-#bracketModal .modal-body {
+#imageModal .modal-body {
   display: flex;
   justify-content: center;
   align-items: center;
